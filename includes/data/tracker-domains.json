@@ -1,0 +1,2942 @@
+{
+    "googletagmanager.com": {
+        "name": "Google Tag Manager",
+        "category": "analytics"
+    },
+    "www.googletagmanager.com": {
+        "name": "Google Tag Manager",
+        "category": "analytics"
+    },
+    "google-analytics.com": {
+        "name": "Google Analytics",
+        "category": "analytics"
+    },
+    "www.google-analytics.com": {
+        "name": "Google Analytics",
+        "category": "analytics"
+    },
+    "analytics.google.com": {
+        "name": "Google Analytics",
+        "category": "analytics"
+    },
+    "googleadservices.com": {
+        "name": "Google Ads",
+        "category": "marketing"
+    },
+    "www.googleadservices.com": {
+        "name": "Google Ads",
+        "category": "marketing"
+    },
+    "doubleclick.net": {
+        "name": "DoubleClick/Google Marketing",
+        "category": "marketing"
+    },
+    "ad.doubleclick.net": {
+        "name": "DoubleClick/Google Marketing",
+        "category": "marketing"
+    },
+    "stats.g.doubleclick.net": {
+        "name": "Google Analytics",
+        "category": "analytics"
+    },
+    "googleads.g.doubleclick.net": {
+        "name": "Google Ads",
+        "category": "marketing"
+    },
+    "googlesyndication.com": {
+        "name": "Google AdSense",
+        "category": "marketing"
+    },
+    "pagead2.googlesyndication.com": {
+        "name": "Google AdSense",
+        "category": "marketing"
+    },
+    "adservice.google.com": {
+        "name": "Google Ads",
+        "category": "marketing"
+    },
+    "google.com": {
+        "name": "Google",
+        "category": "marketing"
+    },
+    "www.google.com": {
+        "name": "Google",
+        "category": "marketing"
+    },
+    "google.com.bd": {
+        "name": "Google",
+        "category": "marketing"
+    },
+    "www.google.com.bd": {
+        "name": "Google",
+        "category": "marketing"
+    },
+    "google.co.uk": {
+        "name": "Google",
+        "category": "marketing"
+    },
+    "www.google.co.uk": {
+        "name": "Google",
+        "category": "marketing"
+    },
+    "google.de": {
+        "name": "Google",
+        "category": "marketing"
+    },
+    "www.google.de": {
+        "name": "Google",
+        "category": "marketing"
+    },
+    "google.fr": {
+        "name": "Google",
+        "category": "marketing"
+    },
+    "www.google.fr": {
+        "name": "Google",
+        "category": "marketing"
+    },
+    "google.ca": {
+        "name": "Google",
+        "category": "marketing"
+    },
+    "www.google.ca": {
+        "name": "Google",
+        "category": "marketing"
+    },
+    "google.co.in": {
+        "name": "Google",
+        "category": "marketing"
+    },
+    "www.google.co.in": {
+        "name": "Google",
+        "category": "marketing"
+    },
+    "google.com.au": {
+        "name": "Google",
+        "category": "marketing"
+    },
+    "www.google.com.au": {
+        "name": "Google",
+        "category": "marketing"
+    },
+    "clarity.ms": {
+        "name": "Microsoft Clarity",
+        "category": "analytics"
+    },
+    "www.clarity.ms": {
+        "name": "Microsoft Clarity",
+        "category": "analytics"
+    },
+    "bing.com": {
+        "name": "Bing / Microsoft",
+        "category": "marketing"
+    },
+    "www.bing.com": {
+        "name": "Bing / Microsoft",
+        "category": "marketing"
+    },
+    "bat.bing.com": {
+        "name": "Bing Ads",
+        "category": "marketing"
+    },
+    "c.bing.com": {
+        "name": "Bing / Microsoft",
+        "category": "marketing"
+    },
+    "facebook.com": {
+        "name": "Facebook",
+        "category": "marketing"
+    },
+    "www.facebook.com": {
+        "name": "Facebook",
+        "category": "marketing"
+    },
+    "facebook.net": {
+        "name": "Facebook",
+        "category": "marketing"
+    },
+    "connect.facebook.net": {
+        "name": "Facebook Pixel",
+        "category": "marketing"
+    },
+    "linkedin.com": {
+        "name": "LinkedIn",
+        "category": "marketing"
+    },
+    "www.linkedin.com": {
+        "name": "LinkedIn",
+        "category": "marketing"
+    },
+    "licdn.com": {
+        "name": "LinkedIn",
+        "category": "marketing"
+    },
+    "px.ads.linkedin.com": {
+        "name": "LinkedIn Ads",
+        "category": "marketing"
+    },
+    "snap.licdn.com": {
+        "name": "LinkedIn",
+        "category": "marketing"
+    },
+    "t.co": {
+        "name": "Twitter",
+        "category": "marketing"
+    },
+    "ads-twitter.com": {
+        "name": "Twitter Ads",
+        "category": "marketing"
+    },
+    "analytics.twitter.com": {
+        "name": "Twitter Analytics",
+        "category": "analytics"
+    },
+    "static.ads-twitter.com": {
+        "name": "Twitter Ads",
+        "category": "marketing"
+    },
+    "hotjar.com": {
+        "name": "Hotjar",
+        "category": "analytics"
+    },
+    "static.hotjar.com": {
+        "name": "Hotjar",
+        "category": "analytics"
+    },
+    "vars.hotjar.com": {
+        "name": "Hotjar",
+        "category": "analytics"
+    },
+    "script.hotjar.com": {
+        "name": "Hotjar",
+        "category": "analytics"
+    },
+    "segment.com": {
+        "name": "Segment",
+        "category": "analytics"
+    },
+    "cdn.segment.com": {
+        "name": "Segment",
+        "category": "analytics"
+    },
+    "api.segment.io": {
+        "name": "Segment",
+        "category": "analytics"
+    },
+    "omappapi.com": {
+        "name": "OptinMonster",
+        "category": "marketing"
+    },
+    "a.omappapi.com": {
+        "name": "OptinMonster",
+        "category": "marketing"
+    },
+    "hubspot.com": {
+        "name": "HubSpot",
+        "category": "marketing"
+    },
+    "js.hs-scripts.com": {
+        "name": "HubSpot",
+        "category": "marketing"
+    },
+    "js.hsforms.net": {
+        "name": "HubSpot",
+        "category": "marketing"
+    },
+    "js.hs-analytics.net": {
+        "name": "HubSpot",
+        "category": "analytics"
+    },
+    "js.hs-banner.com": {
+        "name": "HubSpot",
+        "category": "marketing"
+    },
+    "demdex.net": {
+        "name": "Adobe Audience Manager",
+        "category": "marketing"
+    },
+    "omtrdc.net": {
+        "name": "Adobe Analytics",
+        "category": "analytics"
+    },
+    "assets.adobedtm.com": {
+        "name": "Adobe DTM",
+        "category": "analytics"
+    },
+    "tiqcdn.com": {
+        "name": "Tealium",
+        "category": "analytics"
+    },
+    "tags.tiqcdn.com": {
+        "name": "Tealium",
+        "category": "analytics"
+    },
+    "quantserve.com": {
+        "name": "Quantcast",
+        "category": "analytics"
+    },
+    "pixel.quantserve.com": {
+        "name": "Quantcast",
+        "category": "analytics"
+    },
+    "pinterest.com": {
+        "name": "Pinterest",
+        "category": "marketing"
+    },
+    "ct.pinterest.com": {
+        "name": "Pinterest",
+        "category": "marketing"
+    },
+    "tiktok.com": {
+        "name": "TikTok",
+        "category": "marketing"
+    },
+    "analytics.tiktok.com": {
+        "name": "TikTok Analytics",
+        "category": "analytics"
+    },
+    "snapchat.com": {
+        "name": "Snapchat",
+        "category": "marketing"
+    },
+    "tr.snapchat.com": {
+        "name": "Snapchat",
+        "category": "marketing"
+    },
+    "sc-static.net": {
+        "name": "Snapchat",
+        "category": "marketing"
+    },
+    "cloudflareinsights.com": {
+        "name": "Cloudflare",
+        "category": "analytics"
+    },
+    "static.cloudflareinsights.com": {
+        "name": "Cloudflare Web Analytics",
+        "category": "analytics"
+    },
+    "mixpanel.com": {
+        "name": "Mixpanel",
+        "category": "analytics"
+    },
+    "cdn.mxpnl.com": {
+        "name": "Mixpanel",
+        "category": "analytics"
+    },
+    "amplitude.com": {
+        "name": "Amplitude",
+        "category": "analytics"
+    },
+    "cdn.amplitude.com": {
+        "name": "Amplitude",
+        "category": "analytics"
+    },
+    "heap.io": {
+        "name": "Heap",
+        "category": "analytics"
+    },
+    "heapanalytics.com": {
+        "name": "Heap",
+        "category": "analytics"
+    },
+    "cdn.heapanalytics.com": {
+        "name": "Heap",
+        "category": "analytics"
+    },
+    "intercom.io": {
+        "name": "Intercom",
+        "category": "marketing"
+    },
+    "widget.intercom.io": {
+        "name": "Intercom",
+        "category": "marketing"
+    },
+    "drift.com": {
+        "name": "Drift",
+        "category": "marketing"
+    },
+    "js.driftt.com": {
+        "name": "Drift",
+        "category": "marketing"
+    },
+    "crisp.chat": {
+        "name": "Crisp",
+        "category": "marketing"
+    },
+    "client.crisp.chat": {
+        "name": "Crisp",
+        "category": "marketing"
+    },
+    "zdassets.com": {
+        "name": "Zendesk",
+        "category": "marketing"
+    },
+    "static.zdassets.com": {
+        "name": "Zendesk",
+        "category": "marketing"
+    },
+    "fullstory.com": {
+        "name": "FullStory",
+        "category": "analytics"
+    },
+    "edge.fullstory.com": {
+        "name": "FullStory",
+        "category": "analytics"
+    },
+    "crazyegg.com": {
+        "name": "Crazy Egg",
+        "category": "analytics"
+    },
+    "script.crazyegg.com": {
+        "name": "Crazy Egg",
+        "category": "analytics"
+    },
+    "luckyorange.com": {
+        "name": "Lucky Orange",
+        "category": "analytics"
+    },
+    "d10lpsik1i8c69.cloudfront.net": {
+        "name": "Lucky Orange",
+        "category": "analytics"
+    },
+    "mouseflow.com": {
+        "name": "Mouseflow",
+        "category": "analytics"
+    },
+    "cdn.mouseflow.com": {
+        "name": "Mouseflow",
+        "category": "analytics"
+    },
+    "pardot.com": {
+        "name": "Pardot",
+        "category": "marketing"
+    },
+    "pi.pardot.com": {
+        "name": "Pardot",
+        "category": "marketing"
+    },
+    "marketo.com": {
+        "name": "Marketo",
+        "category": "marketing"
+    },
+    "munchkin.marketo.net": {
+        "name": "Marketo",
+        "category": "marketing"
+    },
+    "criteo.com": {
+        "name": "Criteo",
+        "category": "marketing"
+    },
+    "static.criteo.net": {
+        "name": "Criteo",
+        "category": "marketing"
+    },
+    "outbrain.com": {
+        "name": "Outbrain",
+        "category": "marketing"
+    },
+    "widgets.outbrain.com": {
+        "name": "Outbrain",
+        "category": "marketing"
+    },
+    "taboola.com": {
+        "name": "Taboola",
+        "category": "marketing"
+    },
+    "cdn.taboola.com": {
+        "name": "Taboola",
+        "category": "marketing"
+    },
+    "adroll.com": {
+        "name": "AdRoll",
+        "category": "marketing"
+    },
+    "d.adroll.com": {
+        "name": "AdRoll",
+        "category": "marketing"
+    },
+    "yahoo.com": {
+        "name": "Yahoo",
+        "category": "marketing"
+    },
+    "ads.yahoo.com": {
+        "name": "Yahoo Ads",
+        "category": "marketing"
+    },
+    "sp.analytics.yahoo.com": {
+        "name": "Yahoo Analytics",
+        "category": "analytics"
+    },
+    "adnxs.com": {
+        "name": "AppNexus",
+        "category": "marketing"
+    },
+    "ib.adnxs.com": {
+        "name": "AppNexus",
+        "category": "marketing"
+    },
+    "thetradedesk.com": {
+        "name": "The Trade Desk",
+        "category": "marketing"
+    },
+    "js.adsrvr.org": {
+        "name": "The Trade Desk",
+        "category": "marketing"
+    },
+    "mathtag.com": {
+        "name": "MediaMath",
+        "category": "marketing"
+    },
+    "pixel.mathtag.com": {
+        "name": "MediaMath",
+        "category": "marketing"
+    },
+    "rubiconproject.com": {
+        "name": "Rubicon",
+        "category": "marketing"
+    },
+    "pixel.rubiconproject.com": {
+        "name": "Rubicon",
+        "category": "marketing"
+    },
+    "indexww.com": {
+        "name": "Index Exchange",
+        "category": "marketing"
+    },
+    "js-sec.indexww.com": {
+        "name": "Index Exchange",
+        "category": "marketing"
+    },
+    "pubmatic.com": {
+        "name": "PubMatic",
+        "category": "marketing"
+    },
+    "ads.pubmatic.com": {
+        "name": "PubMatic",
+        "category": "marketing"
+    },
+    "openx.net": {
+        "name": "OpenX",
+        "category": "marketing"
+    },
+    "u.openx.net": {
+        "name": "OpenX",
+        "category": "marketing"
+    },
+    "sizmek.com": {
+        "name": "Sizmek",
+        "category": "marketing"
+    },
+    "bs.serving-sys.com": {
+        "name": "Sizmek",
+        "category": "marketing"
+    },
+    "moatads.com": {
+        "name": "Moat",
+        "category": "analytics"
+    },
+    "z.moatads.com": {
+        "name": "Moat",
+        "category": "analytics"
+    },
+    "adsafeprotected.com": {
+        "name": "IAS",
+        "category": "analytics"
+    },
+    "pixel.adsafeprotected.com": {
+        "name": "IAS",
+        "category": "analytics"
+    },
+    "comscore.com": {
+        "name": "Comscore",
+        "category": "analytics"
+    },
+    "b.scorecardresearch.com": {
+        "name": "Comscore",
+        "category": "analytics"
+    },
+    "imrworldwide.com": {
+        "name": "Nielsen",
+        "category": "analytics"
+    },
+    "secure-us.imrworldwide.com": {
+        "name": "Nielsen",
+        "category": "analytics"
+    },
+    "chartbeat.com": {
+        "name": "Chartbeat",
+        "category": "analytics"
+    },
+    "static.chartbeat.com": {
+        "name": "Chartbeat",
+        "category": "analytics"
+    },
+    "newrelic.com": {
+        "name": "New Relic",
+        "category": "analytics"
+    },
+    "js-agent.newrelic.com": {
+        "name": "New Relic",
+        "category": "analytics"
+    },
+    "bam.nr-data.net": {
+        "name": "New Relic",
+        "category": "analytics"
+    },
+    "sentry.io": {
+        "name": "Sentry",
+        "category": "analytics"
+    },
+    "browser.sentry-cdn.com": {
+        "name": "Sentry",
+        "category": "analytics"
+    },
+    "datadoghq.com": {
+        "name": "Datadog",
+        "category": "analytics"
+    },
+    "browser-intake-datadoghq.com": {
+        "name": "Datadog",
+        "category": "analytics"
+    },
+    "logrocket.com": {
+        "name": "LogRocket",
+        "category": "analytics"
+    },
+    "cdn.logrocket.io": {
+        "name": "LogRocket",
+        "category": "analytics"
+    },
+    "bugsnag.com": {
+        "name": "Bugsnag",
+        "category": "analytics"
+    },
+    "d2wy8f7a9ursnm.cloudfront.net": {
+        "name": "Bugsnag",
+        "category": "analytics"
+    },
+    "rollbar.com": {
+        "name": "Rollbar",
+        "category": "analytics"
+    },
+    "cdnjs.cloudflare.com/ajax/libs/rollbar.js": {
+        "name": "Rollbar",
+        "category": "analytics"
+    },
+    "raygun.com": {
+        "name": "Raygun",
+        "category": "analytics"
+    },
+    "cdn.raygun.io": {
+        "name": "Raygun",
+        "category": "analytics"
+    },
+    "shopify.com": {
+        "name": "Shopify",
+        "category": "analytics"
+    },
+    "cdn.shopify.com": {
+        "name": "Shopify",
+        "category": "analytics"
+    },
+    "monorail-edge.shopifysvc.com": {
+        "name": "Shopify",
+        "category": "analytics"
+    },
+    "klaviyo.com": {
+        "name": "Klaviyo",
+        "category": "marketing"
+    },
+    "static.klaviyo.com": {
+        "name": "Klaviyo",
+        "category": "marketing"
+    },
+    "mailchimp.com": {
+        "name": "Mailchimp",
+        "category": "marketing"
+    },
+    "chimpstatic.com": {
+        "name": "Mailchimp",
+        "category": "marketing"
+    },
+    "activecampaign.com": {
+        "name": "ActiveCampaign",
+        "category": "marketing"
+    },
+    "trackcmp.net": {
+        "name": "ActiveCampaign",
+        "category": "marketing"
+    },
+    "convertkit.com": {
+        "name": "ConvertKit",
+        "category": "marketing"
+    },
+    "f.convertkit.com": {
+        "name": "ConvertKit",
+        "category": "marketing"
+    },
+    "getdrip.com": {
+        "name": "Drip",
+        "category": "marketing"
+    },
+    "dc.getdrip.com": {
+        "name": "Drip",
+        "category": "marketing"
+    },
+    "sumo.com": {
+        "name": "Sumo",
+        "category": "marketing"
+    },
+    "load.sumo.com": {
+        "name": "Sumo",
+        "category": "marketing"
+    },
+    "privy.com": {
+        "name": "Privy",
+        "category": "marketing"
+    },
+    "widget.privy.com": {
+        "name": "Privy",
+        "category": "marketing"
+    },
+    "yotpo.com": {
+        "name": "Yotpo",
+        "category": "marketing"
+    },
+    "staticw2.yotpo.com": {
+        "name": "Yotpo",
+        "category": "marketing"
+    },
+    "trustpilot.com": {
+        "name": "Trustpilot",
+        "category": "marketing"
+    },
+    "widget.trustpilot.com": {
+        "name": "Trustpilot",
+        "category": "marketing"
+    },
+    "bazaarvoice.com": {
+        "name": "Bazaarvoice",
+        "category": "marketing"
+    },
+    "apps.bazaarvoice.com": {
+        "name": "Bazaarvoice",
+        "category": "marketing"
+    },
+    "powerreviews.com": {
+        "name": "PowerReviews",
+        "category": "marketing"
+    },
+    "display.powerreviews.com": {
+        "name": "PowerReviews",
+        "category": "marketing"
+    },
+    "stamped.io": {
+        "name": "Stamped",
+        "category": "marketing"
+    },
+    "cdn-stamped-io.s3.amazonaws.com": {
+        "name": "Stamped",
+        "category": "marketing"
+    },
+    "judge.me": {
+        "name": "Judge.me",
+        "category": "marketing"
+    },
+    "cdn.judge.me": {
+        "name": "Judge.me",
+        "category": "marketing"
+    },
+    "loox.io": {
+        "name": "Loox",
+        "category": "marketing"
+    },
+    "loox.app": {
+        "name": "Loox",
+        "category": "marketing"
+    },
+    "optimizely.com": {
+        "name": "Optimizely",
+        "category": "analytics"
+    },
+    "cdn.optimizely.com": {
+        "name": "Optimizely",
+        "category": "analytics"
+    },
+    "visualwebsiteoptimizer.com": {
+        "name": "VWO",
+        "category": "analytics"
+    },
+    "dev.visualwebsiteoptimizer.com": {
+        "name": "VWO",
+        "category": "analytics"
+    },
+    "abtasty.com": {
+        "name": "AB Tasty",
+        "category": "analytics"
+    },
+    "try.abtasty.com": {
+        "name": "AB Tasty",
+        "category": "analytics"
+    },
+    "googleoptimize.com": {
+        "name": "Google Optimize",
+        "category": "analytics"
+    },
+    "launchdarkly.com": {
+        "name": "LaunchDarkly",
+        "category": "analytics"
+    },
+    "app.launchdarkly.com": {
+        "name": "LaunchDarkly",
+        "category": "analytics"
+    },
+    "split.io": {
+        "name": "Split.io",
+        "category": "analytics"
+    },
+    "cdn.split.io": {
+        "name": "Split.io",
+        "category": "analytics"
+    },
+    "appcues.com": {
+        "name": "Appcues",
+        "category": "marketing"
+    },
+    "fast.appcues.com": {
+        "name": "Appcues",
+        "category": "marketing"
+    },
+    "pendo.io": {
+        "name": "Pendo",
+        "category": "analytics"
+    },
+    "cdn.pendo.io": {
+        "name": "Pendo",
+        "category": "analytics"
+    },
+    "userpilot.io": {
+        "name": "Userpilot",
+        "category": "analytics"
+    },
+    "js.userpilot.io": {
+        "name": "Userpilot",
+        "category": "analytics"
+    },
+    "walkme.com": {
+        "name": "WalkMe",
+        "category": "analytics"
+    },
+    "cdn.walkme.com": {
+        "name": "WalkMe",
+        "category": "analytics"
+    },
+    "whatfix.com": {
+        "name": "Whatfix",
+        "category": "analytics"
+    },
+    "cdn.whatfix.com": {
+        "name": "Whatfix",
+        "category": "analytics"
+    },
+    "chameleon.io": {
+        "name": "Chameleon",
+        "category": "marketing"
+    },
+    "fast.chameleon.io": {
+        "name": "Chameleon",
+        "category": "marketing"
+    },
+    "customer.io": {
+        "name": "Customer.io",
+        "category": "marketing"
+    },
+    "track.customer.io": {
+        "name": "Customer.io",
+        "category": "marketing"
+    },
+    "braze.com": {
+        "name": "Braze",
+        "category": "marketing"
+    },
+    "js.appboycdn.com": {
+        "name": "Braze",
+        "category": "marketing"
+    },
+    "onesignal.com": {
+        "name": "OneSignal",
+        "category": "marketing"
+    },
+    "cdn.onesignal.com": {
+        "name": "OneSignal",
+        "category": "marketing"
+    },
+    "pusher.com": {
+        "name": "Pusher",
+        "category": "analytics"
+    },
+    "js.pusher.com": {
+        "name": "Pusher",
+        "category": "analytics"
+    },
+    "freshworks.com": {
+        "name": "Freshworks",
+        "category": "marketing"
+    },
+    "wchat.freshchat.com": {
+        "name": "Freshworks",
+        "category": "marketing"
+    },
+    "livechatinc.com": {
+        "name": "LiveChat",
+        "category": "marketing"
+    },
+    "cdn.livechatinc.com": {
+        "name": "LiveChat",
+        "category": "marketing"
+    },
+    "tawk.to": {
+        "name": "Tawk.to",
+        "category": "marketing"
+    },
+    "embed.tawk.to": {
+        "name": "Tawk.to",
+        "category": "marketing"
+    },
+    "olark.com": {
+        "name": "Olark",
+        "category": "marketing"
+    },
+    "static.olark.com": {
+        "name": "Olark",
+        "category": "marketing"
+    },
+    "helpscout.net": {
+        "name": "Help Scout",
+        "category": "marketing"
+    },
+    "beacon-v2.helpscout.net": {
+        "name": "Help Scout",
+        "category": "marketing"
+    },
+    "gorgias.io": {
+        "name": "Gorgias",
+        "category": "marketing"
+    },
+    "config.gorgias.chat": {
+        "name": "Gorgias",
+        "category": "marketing"
+    },
+    "gladly.com": {
+        "name": "Gladly",
+        "category": "marketing"
+    },
+    "cdn.gladly.com": {
+        "name": "Gladly",
+        "category": "marketing"
+    },
+    "kustomer.com": {
+        "name": "Kustomer",
+        "category": "marketing"
+    },
+    "cdn.kustomerapp.com": {
+        "name": "Kustomer",
+        "category": "marketing"
+    },
+    "dixa.io": {
+        "name": "Dixa",
+        "category": "marketing"
+    },
+    "widget.dixa.io": {
+        "name": "Dixa",
+        "category": "marketing"
+    },
+    "frontapp.com": {
+        "name": "Front",
+        "category": "marketing"
+    },
+    "chat.frontapp.com": {
+        "name": "Front",
+        "category": "marketing"
+    },
+    "tidio.co": {
+        "name": "Tidio",
+        "category": "marketing"
+    },
+    "code.tidio.co": {
+        "name": "Tidio",
+        "category": "marketing"
+    },
+    "jivosite.com": {
+        "name": "JivoChat",
+        "category": "marketing"
+    },
+    "code.jivosite.com": {
+        "name": "JivoChat",
+        "category": "marketing"
+    },
+    "chatra.io": {
+        "name": "Chatra",
+        "category": "marketing"
+    },
+    "call.chatra.io": {
+        "name": "Chatra",
+        "category": "marketing"
+    },
+    "userlike.com": {
+        "name": "Userlike",
+        "category": "marketing"
+    },
+    "userlike-cdn-widgets.s3-eu-west-1.amazonaws.com": {
+        "name": "Userlike",
+        "category": "marketing"
+    },
+    "smartsupp.com": {
+        "name": "SmartSupp",
+        "category": "marketing"
+    },
+    "purechat.com": {
+        "name": "Pure Chat",
+        "category": "marketing"
+    },
+    "app.purechat.com": {
+        "name": "Pure Chat",
+        "category": "marketing"
+    },
+    "zoho.com": {
+        "name": "Zoho",
+        "category": "marketing"
+    },
+    "salesiq.zoho.com": {
+        "name": "Zoho",
+        "category": "marketing"
+    },
+    "acquire.io": {
+        "name": "Acquire.io",
+        "category": "marketing"
+    },
+    "s.acquire.io": {
+        "name": "Acquire.io",
+        "category": "marketing"
+    },
+    "userleap.com": {
+        "name": "Sprig",
+        "category": "analytics"
+    },
+    "cdn.sprig.com": {
+        "name": "Sprig",
+        "category": "analytics"
+    },
+    "formbricks.com": {
+        "name": "Formbricks",
+        "category": "analytics"
+    },
+    "typeform.com": {
+        "name": "Typeform",
+        "category": "marketing"
+    },
+    "embed.typeform.com": {
+        "name": "Typeform",
+        "category": "marketing"
+    },
+    "surveymonkey.com": {
+        "name": "SurveyMonkey",
+        "category": "analytics"
+    },
+    "widget.surveymonkey.com": {
+        "name": "SurveyMonkey",
+        "category": "analytics"
+    },
+    "qualtrics.com": {
+        "name": "Qualtrics",
+        "category": "analytics"
+    },
+    "siteintercept.qualtrics.com": {
+        "name": "Qualtrics",
+        "category": "analytics"
+    },
+    "medallia.com": {
+        "name": "Medallia",
+        "category": "analytics"
+    },
+    "nebula-cdn.kampyle.com": {
+        "name": "Medallia",
+        "category": "analytics"
+    },
+    "getfeedback.com": {
+        "name": "GetFeedback",
+        "category": "analytics"
+    },
+    "www.getfeedback.com": {
+        "name": "GetFeedback",
+        "category": "analytics"
+    },
+    "wootric.com": {
+        "name": "Wootric",
+        "category": "analytics"
+    },
+    "cdn.wootric.com": {
+        "name": "Wootric",
+        "category": "analytics"
+    },
+    "delighted.com": {
+        "name": "Delighted",
+        "category": "analytics"
+    },
+    "d2yyd1h5u9mauk.cloudfront.net": {
+        "name": "Delighted",
+        "category": "analytics"
+    },
+    "promoter.io": {
+        "name": "Promoter.io",
+        "category": "analytics"
+    },
+    "satismeter.com": {
+        "name": "SatisMeter",
+        "category": "analytics"
+    },
+    "app.satismeter.com": {
+        "name": "SatisMeter",
+        "category": "analytics"
+    },
+    "refiner.io": {
+        "name": "Refiner",
+        "category": "analytics"
+    },
+    "js.refiner.io": {
+        "name": "Refiner",
+        "category": "analytics"
+    },
+    "survicate.com": {
+        "name": "Survicate",
+        "category": "analytics"
+    },
+    "survey.survicate.com": {
+        "name": "Survicate",
+        "category": "analytics"
+    },
+    "uservoice.com": {
+        "name": "UserVoice",
+        "category": "analytics"
+    },
+    "widget.uservoice.com": {
+        "name": "UserVoice",
+        "category": "analytics"
+    },
+    "canny.io": {
+        "name": "Canny",
+        "category": "analytics"
+    },
+    "cdn.canny.io": {
+        "name": "Canny",
+        "category": "analytics"
+    },
+    "productboard.com": {
+        "name": "Productboard",
+        "category": "analytics"
+    },
+    "aha.io": {
+        "name": "Aha!",
+        "category": "analytics"
+    },
+    "analytics.amplitude.com": {
+        "name": "Amplitude",
+        "category": "analytics"
+    },
+    "posthog.com": {
+        "name": "PostHog",
+        "category": "analytics"
+    },
+    "app.posthog.com": {
+        "name": "PostHog",
+        "category": "analytics"
+    },
+    "us.posthog.com": {
+        "name": "PostHog",
+        "category": "analytics"
+    },
+    "eu.posthog.com": {
+        "name": "PostHog",
+        "category": "analytics"
+    },
+    "plausible.io": {
+        "name": "Plausible",
+        "category": "analytics"
+    },
+    "usefathom.com": {
+        "name": "Fathom",
+        "category": "analytics"
+    },
+    "cdn.usefathom.com": {
+        "name": "Fathom",
+        "category": "analytics"
+    },
+    "simpleanalytics.com": {
+        "name": "Simple Analytics",
+        "category": "analytics"
+    },
+    "scripts.simpleanalyticscdn.com": {
+        "name": "Simple Analytics",
+        "category": "analytics"
+    },
+    "matomo.cloud": {
+        "name": "Matomo",
+        "category": "analytics"
+    },
+    "count.ly": {
+        "name": "Countly",
+        "category": "analytics"
+    },
+    "dorik.com": {
+        "name": "Dorik",
+        "category": "essential"
+    },
+    "cdn.dorik.com": {
+        "name": "Dorik",
+        "category": "essential"
+    },
+    "dorik.io": {
+        "name": "Dorik",
+        "category": "essential"
+    },
+    "cdn.dorik.io": {
+        "name": "Dorik",
+        "category": "essential"
+    },
+    "amazon-adsystem.com": {
+        "name": "Amazon Ads",
+        "category": "marketing"
+    },
+    "aax.amazon-adsystem.com": {
+        "name": "Amazon Ads",
+        "category": "marketing"
+    },
+    "z-na.amazon-adsystem.com": {
+        "name": "Amazon Ads",
+        "category": "marketing"
+    },
+    "mads.amazon.com": {
+        "name": "Amazon Ads",
+        "category": "marketing"
+    },
+    "unagi.amazon.com": {
+        "name": "Amazon Ads",
+        "category": "marketing"
+    },
+    "fls-na.amazon.com": {
+        "name": "Amazon Ads",
+        "category": "marketing"
+    },
+    "teads.tv": {
+        "name": "Teads",
+        "category": "marketing"
+    },
+    "a.teads.tv": {
+        "name": "Teads",
+        "category": "marketing"
+    },
+    "cdn.teads.tv": {
+        "name": "Teads",
+        "category": "marketing"
+    },
+    "t.teads.tv": {
+        "name": "Teads",
+        "category": "marketing"
+    },
+    "gumgum.com": {
+        "name": "GumGum",
+        "category": "marketing"
+    },
+    "js.gumgum.com": {
+        "name": "GumGum",
+        "category": "marketing"
+    },
+    "g2.gumgum.com": {
+        "name": "GumGum",
+        "category": "marketing"
+    },
+    "sovrn.com": {
+        "name": "Sovrn",
+        "category": "marketing"
+    },
+    "ap.lijit.com": {
+        "name": "Sovrn",
+        "category": "marketing"
+    },
+    "lijit.com": {
+        "name": "Sovrn",
+        "category": "marketing"
+    },
+    "3lift.com": {
+        "name": "TripleLift",
+        "category": "marketing"
+    },
+    "eb2.3lift.com": {
+        "name": "TripleLift",
+        "category": "marketing"
+    },
+    "tlx.3lift.com": {
+        "name": "TripleLift",
+        "category": "marketing"
+    },
+    "triplelift.com": {
+        "name": "TripleLift",
+        "category": "marketing"
+    },
+    "adform.net": {
+        "name": "Adform",
+        "category": "marketing"
+    },
+    "track.adform.net": {
+        "name": "Adform",
+        "category": "marketing"
+    },
+    "serving.adform.net": {
+        "name": "Adform",
+        "category": "marketing"
+    },
+    "flashtalking.com": {
+        "name": "Flashtalking",
+        "category": "marketing"
+    },
+    "servedby.flashtalking.com": {
+        "name": "Flashtalking",
+        "category": "marketing"
+    },
+    "s.innovid.com": {
+        "name": "Innovid",
+        "category": "marketing"
+    },
+    "innovid.com": {
+        "name": "Innovid",
+        "category": "marketing"
+    },
+    "adzerk.net": {
+        "name": "Kevel",
+        "category": "marketing"
+    },
+    "engine.adzerk.net": {
+        "name": "Kevel",
+        "category": "marketing"
+    },
+    "static.adzerk.net": {
+        "name": "Kevel",
+        "category": "marketing"
+    },
+    "stackadapt.com": {
+        "name": "StackAdapt",
+        "category": "marketing"
+    },
+    "tags.srv.stackadapt.com": {
+        "name": "StackAdapt",
+        "category": "marketing"
+    },
+    "simpli.fi": {
+        "name": "Simpli.fi",
+        "category": "marketing"
+    },
+    "tag.simpli.fi": {
+        "name": "Simpli.fi",
+        "category": "marketing"
+    },
+    "bidswitch.net": {
+        "name": "Bidswitch",
+        "category": "marketing"
+    },
+    "x.bidswitch.net": {
+        "name": "Bidswitch",
+        "category": "marketing"
+    },
+    "33across.com": {
+        "name": "33Across",
+        "category": "marketing"
+    },
+    "ssp.33across.com": {
+        "name": "33Across",
+        "category": "marketing"
+    },
+    "smartadserver.com": {
+        "name": "Smart AdServer",
+        "category": "marketing"
+    },
+    "www6.smartadserver.com": {
+        "name": "Smart AdServer",
+        "category": "marketing"
+    },
+    "sharethrough.com": {
+        "name": "Sharethrough",
+        "category": "marketing"
+    },
+    "btlr.sharethrough.com": {
+        "name": "Sharethrough",
+        "category": "marketing"
+    },
+    "xandr.com": {
+        "name": "Xandr",
+        "category": "marketing"
+    },
+    "spotxchange.com": {
+        "name": "SpotX",
+        "category": "marketing"
+    },
+    "search.spotxchange.com": {
+        "name": "SpotX",
+        "category": "marketing"
+    },
+    "magnite.com": {
+        "name": "Magnite",
+        "category": "marketing"
+    },
+    "yieldmo.com": {
+        "name": "Yieldmo",
+        "category": "marketing"
+    },
+    "ads.yieldmo.com": {
+        "name": "Yieldmo",
+        "category": "marketing"
+    },
+    "conversant.com": {
+        "name": "Conversant",
+        "category": "marketing"
+    },
+    "media.conversant.com": {
+        "name": "Conversant",
+        "category": "marketing"
+    },
+    "smaato.com": {
+        "name": "Smaato",
+        "category": "marketing"
+    },
+    "prebid.smaato.net": {
+        "name": "Smaato",
+        "category": "marketing"
+    },
+    "oath.com": {
+        "name": "Oath/Verizon Media",
+        "category": "marketing"
+    },
+    "pixel.advertising.com": {
+        "name": "AOL/Verizon",
+        "category": "marketing"
+    },
+    "advertising.com": {
+        "name": "AOL/Verizon",
+        "category": "marketing"
+    },
+    "adcolony.com": {
+        "name": "AdColony",
+        "category": "marketing"
+    },
+    "unityads.unity3d.com": {
+        "name": "Unity Ads",
+        "category": "marketing"
+    },
+    "ironsrc.com": {
+        "name": "ironSource",
+        "category": "marketing"
+    },
+    "rlcdn.com": {
+        "name": "LiveRamp",
+        "category": "marketing"
+    },
+    "idsync.rlcdn.com": {
+        "name": "LiveRamp",
+        "category": "marketing"
+    },
+    "di.rlcdn.com": {
+        "name": "LiveRamp",
+        "category": "marketing"
+    },
+    "launchpad.liveramp.com": {
+        "name": "LiveRamp",
+        "category": "marketing"
+    },
+    "liveramp.com": {
+        "name": "LiveRamp",
+        "category": "marketing"
+    },
+    "crwdcntrl.net": {
+        "name": "Lotame",
+        "category": "marketing"
+    },
+    "tags.crwdcntrl.net": {
+        "name": "Lotame",
+        "category": "marketing"
+    },
+    "bcp.crwdcntrl.net": {
+        "name": "Lotame",
+        "category": "marketing"
+    },
+    "ad.crwdcntrl.net": {
+        "name": "Lotame",
+        "category": "marketing"
+    },
+    "bluekai.com": {
+        "name": "Oracle BlueKai",
+        "category": "marketing"
+    },
+    "tags.bluekai.com": {
+        "name": "Oracle BlueKai",
+        "category": "marketing"
+    },
+    "eyeota.net": {
+        "name": "Eyeota",
+        "category": "marketing"
+    },
+    "sharethis.com": {
+        "name": "ShareThis",
+        "category": "marketing"
+    },
+    "w.sharethis.com": {
+        "name": "ShareThis",
+        "category": "marketing"
+    },
+    "buttons-config.sharethis.com": {
+        "name": "ShareThis",
+        "category": "marketing"
+    },
+    "platform-cdn.sharethis.com": {
+        "name": "ShareThis",
+        "category": "marketing"
+    },
+    "addthis.com": {
+        "name": "AddThis",
+        "category": "marketing"
+    },
+    "cdn.addthis.com": {
+        "name": "AddThis",
+        "category": "marketing"
+    },
+    "s7.addthis.com": {
+        "name": "AddThis",
+        "category": "marketing"
+    },
+    "mparticle.com": {
+        "name": "mParticle",
+        "category": "analytics"
+    },
+    "jssdks.mparticle.com": {
+        "name": "mParticle",
+        "category": "analytics"
+    },
+    "lytics.io": {
+        "name": "Lytics",
+        "category": "analytics"
+    },
+    "api.lytics.io": {
+        "name": "Lytics",
+        "category": "analytics"
+    },
+    "c.lytics.io": {
+        "name": "Lytics",
+        "category": "analytics"
+    },
+    "blueconic.com": {
+        "name": "BlueConic",
+        "category": "analytics"
+    },
+    "blueconic.net": {
+        "name": "BlueConic",
+        "category": "analytics"
+    },
+    "treasuredata.com": {
+        "name": "Treasure Data",
+        "category": "analytics"
+    },
+    "in.treasuredata.com": {
+        "name": "Treasure Data",
+        "category": "analytics"
+    },
+    "cdp.in.treasuredata.com": {
+        "name": "Treasure Data",
+        "category": "analytics"
+    },
+    "collect.tealiumiq.com": {
+        "name": "Tealium",
+        "category": "analytics"
+    },
+    "datacloud.tealiumiq.com": {
+        "name": "Tealium",
+        "category": "analytics"
+    },
+    "snowplow.io": {
+        "name": "Snowplow",
+        "category": "analytics"
+    },
+    "rudderstack.com": {
+        "name": "RudderStack",
+        "category": "analytics"
+    },
+    "cdn.rudderlabs.com": {
+        "name": "RudderStack",
+        "category": "analytics"
+    },
+    "onetrust.com": {
+        "name": "OneTrust",
+        "category": "essential"
+    },
+    "cdn.cookielaw.org": {
+        "name": "OneTrust",
+        "category": "essential"
+    },
+    "optanon.blob.core.windows.net": {
+        "name": "OneTrust",
+        "category": "essential"
+    },
+    "cookiepro.com": {
+        "name": "CookiePro",
+        "category": "essential"
+    },
+    "cookie-cdn.cookiepro.com": {
+        "name": "CookiePro",
+        "category": "essential"
+    },
+    "cookiebot.com": {
+        "name": "Cookiebot",
+        "category": "essential"
+    },
+    "consent.cookiebot.com": {
+        "name": "Cookiebot",
+        "category": "essential"
+    },
+    "consent.cookiebot.eu": {
+        "name": "Cookiebot",
+        "category": "essential"
+    },
+    "consentcdn.cookiebot.com": {
+        "name": "Cookiebot",
+        "category": "essential"
+    },
+    "usercentrics.eu": {
+        "name": "Usercentrics",
+        "category": "essential"
+    },
+    "web.cmp.usercentrics.eu": {
+        "name": "Usercentrics",
+        "category": "essential"
+    },
+    "app.usercentrics.eu": {
+        "name": "Usercentrics",
+        "category": "essential"
+    },
+    "api.usercentrics.eu": {
+        "name": "Usercentrics",
+        "category": "essential"
+    },
+    "trustarc.com": {
+        "name": "TrustArc",
+        "category": "essential"
+    },
+    "consent.trustarc.com": {
+        "name": "TrustArc",
+        "category": "essential"
+    },
+    "consent-pref.trustarc.com": {
+        "name": "TrustArc",
+        "category": "essential"
+    },
+    "choices.trustarc.com": {
+        "name": "TrustArc",
+        "category": "essential"
+    },
+    "osano.com": {
+        "name": "Osano",
+        "category": "essential"
+    },
+    "cmp.osano.com": {
+        "name": "Osano",
+        "category": "essential"
+    },
+    "disclosure.osano.com": {
+        "name": "Osano",
+        "category": "essential"
+    },
+    "iubenda.com": {
+        "name": "Iubenda",
+        "category": "essential"
+    },
+    "cdn.iubenda.com": {
+        "name": "Iubenda",
+        "category": "essential"
+    },
+    "cs.iubenda.com": {
+        "name": "Iubenda",
+        "category": "essential"
+    },
+    "cookieyes.com": {
+        "name": "CookieYes",
+        "category": "essential"
+    },
+    "cdn-cookieyes.com": {
+        "name": "CookieYes",
+        "category": "essential"
+    },
+    "app.cookieyes.com": {
+        "name": "CookieYes",
+        "category": "essential"
+    },
+    "didomi.io": {
+        "name": "Didomi",
+        "category": "essential"
+    },
+    "sdk.privacy-center.org": {
+        "name": "Didomi",
+        "category": "essential"
+    },
+    "api.privacy-center.org": {
+        "name": "Didomi",
+        "category": "essential"
+    },
+    "quantcast.com": {
+        "name": "Quantcast Choice",
+        "category": "essential"
+    },
+    "cmp.quantcast.com": {
+        "name": "Quantcast Choice",
+        "category": "essential"
+    },
+    "termly.io": {
+        "name": "Termly",
+        "category": "essential"
+    },
+    "app.termly.io": {
+        "name": "Termly",
+        "category": "essential"
+    },
+    "cookie-script.com": {
+        "name": "CookieScript",
+        "category": "essential"
+    },
+    "cdn.cookie-script.com": {
+        "name": "CookieScript",
+        "category": "essential"
+    },
+    "complianz.io": {
+        "name": "Complianz",
+        "category": "essential"
+    },
+    "clym.io": {
+        "name": "Clym",
+        "category": "essential"
+    },
+    "widget.clym.io": {
+        "name": "Clym",
+        "category": "essential"
+    },
+    "youtube.com": {
+        "name": "YouTube",
+        "category": "marketing"
+    },
+    "www.youtube.com": {
+        "name": "YouTube",
+        "category": "marketing"
+    },
+    "youtube-nocookie.com": {
+        "name": "YouTube",
+        "category": "marketing"
+    },
+    "www.youtube-nocookie.com": {
+        "name": "YouTube",
+        "category": "marketing"
+    },
+    "i.ytimg.com": {
+        "name": "YouTube",
+        "category": "marketing"
+    },
+    "yt3.ggpht.com": {
+        "name": "YouTube",
+        "category": "marketing"
+    },
+    "instagram.com": {
+        "name": "Instagram",
+        "category": "marketing"
+    },
+    "www.instagram.com": {
+        "name": "Instagram",
+        "category": "marketing"
+    },
+    "scontent.cdninstagram.com": {
+        "name": "Instagram",
+        "category": "marketing"
+    },
+    "disqus.com": {
+        "name": "Disqus",
+        "category": "marketing"
+    },
+    "disquscdn.com": {
+        "name": "Disqus",
+        "category": "marketing"
+    },
+    "c.disquscdn.com": {
+        "name": "Disqus",
+        "category": "marketing"
+    },
+    "reddit.com": {
+        "name": "Reddit",
+        "category": "marketing"
+    },
+    "www.redditstatic.com": {
+        "name": "Reddit",
+        "category": "marketing"
+    },
+    "alb.reddit.com": {
+        "name": "Reddit Ads",
+        "category": "marketing"
+    },
+    "redditmedia.com": {
+        "name": "Reddit",
+        "category": "marketing"
+    },
+    "open.spotify.com": {
+        "name": "Spotify",
+        "category": "functional"
+    },
+    "i.scdn.co": {
+        "name": "Spotify",
+        "category": "functional"
+    },
+    "discord.com": {
+        "name": "Discord",
+        "category": "functional"
+    },
+    "cdn.discordapp.com": {
+        "name": "Discord",
+        "category": "functional"
+    },
+    "discordapp.com": {
+        "name": "Discord",
+        "category": "functional"
+    },
+    "vimeo.com": {
+        "name": "Vimeo",
+        "category": "functional"
+    },
+    "player.vimeo.com": {
+        "name": "Vimeo",
+        "category": "functional"
+    },
+    "vimeocdn.com": {
+        "name": "Vimeo",
+        "category": "functional"
+    },
+    "f.vimeocdn.com": {
+        "name": "Vimeo",
+        "category": "functional"
+    },
+    "addtoany.com": {
+        "name": "AddToAny",
+        "category": "marketing"
+    },
+    "static.addtoany.com": {
+        "name": "AddToAny",
+        "category": "marketing"
+    },
+    "nosto.com": {
+        "name": "Nosto",
+        "category": "marketing"
+    },
+    "connect.nosto.com": {
+        "name": "Nosto",
+        "category": "marketing"
+    },
+    "api.nosto.com": {
+        "name": "Nosto",
+        "category": "marketing"
+    },
+    "dynamicyield.com": {
+        "name": "Dynamic Yield",
+        "category": "marketing"
+    },
+    "cdn.dynamicyield.com": {
+        "name": "Dynamic Yield",
+        "category": "marketing"
+    },
+    "cdn-eu.dynamicyield.com": {
+        "name": "Dynamic Yield",
+        "category": "marketing"
+    },
+    "st.dynamicyield.com": {
+        "name": "Dynamic Yield",
+        "category": "analytics"
+    },
+    "rcom.dynamicyield.com": {
+        "name": "Dynamic Yield",
+        "category": "marketing"
+    },
+    "monetate.net": {
+        "name": "Monetate",
+        "category": "marketing"
+    },
+    "e.monetate.net": {
+        "name": "Monetate",
+        "category": "marketing"
+    },
+    "se.monetate.net": {
+        "name": "Monetate",
+        "category": "marketing"
+    },
+    "algorecs.com": {
+        "name": "Algonomy",
+        "category": "marketing"
+    },
+    "media.algorecs.com": {
+        "name": "Algonomy",
+        "category": "marketing"
+    },
+    "recs.algorecs.com": {
+        "name": "Algonomy",
+        "category": "marketing"
+    },
+    "richrelevance.com": {
+        "name": "RichRelevance",
+        "category": "marketing"
+    },
+    "barilliance.com": {
+        "name": "Barilliance",
+        "category": "marketing"
+    },
+    "cdn.barilliance.com": {
+        "name": "Barilliance",
+        "category": "marketing"
+    },
+    "optimonk.com": {
+        "name": "OptiMonk",
+        "category": "marketing"
+    },
+    "front.optimonk.com": {
+        "name": "OptiMonk",
+        "category": "marketing"
+    },
+    "ntm.naver.com": {
+        "name": "Naver",
+        "category": "marketing"
+    },
+    "pushengage.com": {
+        "name": "PushEngage",
+        "category": "marketing"
+    },
+    "clientcdn.pushengage.com": {
+        "name": "PushEngage",
+        "category": "marketing"
+    },
+    "pushwoosh.com": {
+        "name": "Pushwoosh",
+        "category": "marketing"
+    },
+    "cdn.pushwoosh.com": {
+        "name": "Pushwoosh",
+        "category": "marketing"
+    },
+    "webengage.com": {
+        "name": "WebEngage",
+        "category": "marketing"
+    },
+    "ssl.widgets.webengage.com": {
+        "name": "WebEngage",
+        "category": "marketing"
+    },
+    "cdn.widgets.webengage.com": {
+        "name": "WebEngage",
+        "category": "marketing"
+    },
+    "widgets.in.webengage.com": {
+        "name": "WebEngage",
+        "category": "marketing"
+    },
+    "clevertap.com": {
+        "name": "CleverTap",
+        "category": "marketing"
+    },
+    "static.clevertap.com": {
+        "name": "CleverTap",
+        "category": "marketing"
+    },
+    "wzrkt.com": {
+        "name": "CleverTap",
+        "category": "marketing"
+    },
+    "clevertap-prod.com": {
+        "name": "CleverTap",
+        "category": "marketing"
+    },
+    "d2r1yp2w7bby2u.cloudfront.net": {
+        "name": "CleverTap",
+        "category": "marketing"
+    },
+    "moengage.com": {
+        "name": "MoEngage",
+        "category": "marketing"
+    },
+    "cdn.moengage.com": {
+        "name": "MoEngage",
+        "category": "marketing"
+    },
+    "app-cdn.moengage.com": {
+        "name": "MoEngage",
+        "category": "marketing"
+    },
+    "airship.com": {
+        "name": "Airship",
+        "category": "marketing"
+    },
+    "aswpsdkus.com": {
+        "name": "Airship",
+        "category": "marketing"
+    },
+    "wistia.com": {
+        "name": "Wistia",
+        "category": "analytics"
+    },
+    "fast.wistia.com": {
+        "name": "Wistia",
+        "category": "analytics"
+    },
+    "fast.wistia.net": {
+        "name": "Wistia",
+        "category": "analytics"
+    },
+    "embedwistia-a.akamaihd.net": {
+        "name": "Wistia",
+        "category": "analytics"
+    },
+    "vidyard.com": {
+        "name": "Vidyard",
+        "category": "analytics"
+    },
+    "play.vidyard.com": {
+        "name": "Vidyard",
+        "category": "analytics"
+    },
+    "share.vidyard.com": {
+        "name": "Vidyard",
+        "category": "analytics"
+    },
+    "brightcove.com": {
+        "name": "Brightcove",
+        "category": "analytics"
+    },
+    "players.brightcove.net": {
+        "name": "Brightcove",
+        "category": "analytics"
+    },
+    "vjs.zencdn.net": {
+        "name": "Brightcove",
+        "category": "analytics"
+    },
+    "jwplayer.com": {
+        "name": "JW Player",
+        "category": "analytics"
+    },
+    "cdn.jwplayer.com": {
+        "name": "JW Player",
+        "category": "analytics"
+    },
+    "content.jwplatform.com": {
+        "name": "JW Player",
+        "category": "analytics"
+    },
+    "kaltura.com": {
+        "name": "Kaltura",
+        "category": "analytics"
+    },
+    "cdnapi.kaltura.com": {
+        "name": "Kaltura",
+        "category": "analytics"
+    },
+    "cdnapisec.kaltura.com": {
+        "name": "Kaltura",
+        "category": "analytics"
+    },
+    "unbounce.com": {
+        "name": "Unbounce",
+        "category": "marketing"
+    },
+    "ubembed.com": {
+        "name": "Unbounce",
+        "category": "marketing"
+    },
+    "unbouncepages.com": {
+        "name": "Unbounce",
+        "category": "marketing"
+    },
+    "leadpages.com": {
+        "name": "Leadpages",
+        "category": "marketing"
+    },
+    "lpages.co": {
+        "name": "Leadpages",
+        "category": "marketing"
+    },
+    "leadpages.net": {
+        "name": "Leadpages",
+        "category": "marketing"
+    },
+    "instapage.com": {
+        "name": "Instapage",
+        "category": "marketing"
+    },
+    "pagedemo.co": {
+        "name": "Instapage",
+        "category": "marketing"
+    },
+    "calendly.com": {
+        "name": "Calendly",
+        "category": "functional"
+    },
+    "assets.calendly.com": {
+        "name": "Calendly",
+        "category": "functional"
+    },
+    "jotform.com": {
+        "name": "Jotform",
+        "category": "functional"
+    },
+    "cdn.jotfor.ms": {
+        "name": "Jotform",
+        "category": "functional"
+    },
+    "gravityforms.com": {
+        "name": "Gravity Forms",
+        "category": "functional"
+    },
+    "impact.com": {
+        "name": "Impact",
+        "category": "marketing"
+    },
+    "d.impactradius.com": {
+        "name": "Impact",
+        "category": "marketing"
+    },
+    "impactradius.com": {
+        "name": "Impact",
+        "category": "marketing"
+    },
+    "sjv.io": {
+        "name": "Impact",
+        "category": "marketing"
+    },
+    "pxf.io": {
+        "name": "Impact",
+        "category": "marketing"
+    },
+    "commission-junction.com": {
+        "name": "CJ Affiliate",
+        "category": "marketing"
+    },
+    "jdoqocy.com": {
+        "name": "CJ Affiliate",
+        "category": "marketing"
+    },
+    "tkqlhce.com": {
+        "name": "CJ Affiliate",
+        "category": "marketing"
+    },
+    "anrdoezrs.net": {
+        "name": "CJ Affiliate",
+        "category": "marketing"
+    },
+    "dpbolvw.net": {
+        "name": "CJ Affiliate",
+        "category": "marketing"
+    },
+    "qksrv.net": {
+        "name": "CJ Affiliate",
+        "category": "marketing"
+    },
+    "emjcd.com": {
+        "name": "CJ Affiliate",
+        "category": "marketing"
+    },
+    "kqzyfj.com": {
+        "name": "CJ Affiliate",
+        "category": "marketing"
+    },
+    "ftjcfx.com": {
+        "name": "CJ Affiliate",
+        "category": "marketing"
+    },
+    "afcyhf.com": {
+        "name": "CJ Affiliate",
+        "category": "marketing"
+    },
+    "awltovhc.com": {
+        "name": "CJ Affiliate",
+        "category": "marketing"
+    },
+    "tqlkg.com": {
+        "name": "CJ Affiliate",
+        "category": "marketing"
+    },
+    "yceml.net": {
+        "name": "CJ Affiliate",
+        "category": "marketing"
+    },
+    "rakutenadvertising.com": {
+        "name": "Rakuten Advertising",
+        "category": "marketing"
+    },
+    "click.linksynergy.com": {
+        "name": "Rakuten Advertising",
+        "category": "marketing"
+    },
+    "ad.linksynergy.com": {
+        "name": "Rakuten Advertising",
+        "category": "marketing"
+    },
+    "linksynergy.com": {
+        "name": "Rakuten Advertising",
+        "category": "marketing"
+    },
+    "awin1.com": {
+        "name": "Awin",
+        "category": "marketing"
+    },
+    "dwin1.com": {
+        "name": "Awin",
+        "category": "marketing"
+    },
+    "tidd.ly": {
+        "name": "Awin",
+        "category": "marketing"
+    },
+    "partnerstack.com": {
+        "name": "PartnerStack",
+        "category": "marketing"
+    },
+    "partnerlinks.io": {
+        "name": "PartnerStack",
+        "category": "marketing"
+    },
+    "refersion.com": {
+        "name": "Refersion",
+        "category": "marketing"
+    },
+    "everflow.io": {
+        "name": "Everflow",
+        "category": "marketing"
+    },
+    "tune.com": {
+        "name": "TUNE",
+        "category": "marketing"
+    },
+    "hasoffers.com": {
+        "name": "TUNE",
+        "category": "marketing"
+    },
+    "getcake.com": {
+        "name": "CAKE",
+        "category": "marketing"
+    },
+    "shareasale.com": {
+        "name": "ShareASale",
+        "category": "marketing"
+    },
+    "shareasale-analytics.com": {
+        "name": "ShareASale",
+        "category": "marketing"
+    },
+    "clickbank.net": {
+        "name": "ClickBank",
+        "category": "marketing"
+    },
+    "pepperjam.com": {
+        "name": "Pepperjam",
+        "category": "marketing"
+    },
+    "affiliatetechnology.com": {
+        "name": "Pepperjam",
+        "category": "marketing"
+    },
+    "doubleverify.com": {
+        "name": "DoubleVerify",
+        "category": "analytics"
+    },
+    "cdn.doubleverify.com": {
+        "name": "DoubleVerify",
+        "category": "analytics"
+    },
+    "tps.doubleverify.com": {
+        "name": "DoubleVerify",
+        "category": "analytics"
+    },
+    "grapeshot.co.uk": {
+        "name": "Grapeshot",
+        "category": "analytics"
+    },
+    "peer39.com": {
+        "name": "Peer39",
+        "category": "analytics"
+    },
+    "stags.peer39.net": {
+        "name": "Peer39",
+        "category": "analytics"
+    },
+    "adloox.com": {
+        "name": "Adloox",
+        "category": "analytics"
+    },
+    "js.adlooxtracking.com": {
+        "name": "Adloox",
+        "category": "analytics"
+    },
+    "www.gstatic.com": {
+        "name": "Google reCAPTCHA",
+        "category": "essential"
+    },
+    "www.recaptcha.net": {
+        "name": "Google reCAPTCHA",
+        "category": "essential"
+    },
+    "hcaptcha.com": {
+        "name": "hCaptcha",
+        "category": "essential"
+    },
+    "js.hcaptcha.com": {
+        "name": "hCaptcha",
+        "category": "essential"
+    },
+    "newassets.hcaptcha.com": {
+        "name": "hCaptcha",
+        "category": "essential"
+    },
+    "challenges.cloudflare.com": {
+        "name": "Cloudflare Turnstile",
+        "category": "essential"
+    },
+    "datadome.co": {
+        "name": "DataDome",
+        "category": "essential"
+    },
+    "js.datadome.co": {
+        "name": "DataDome",
+        "category": "essential"
+    },
+    "api-js.datadome.co": {
+        "name": "DataDome",
+        "category": "essential"
+    },
+    "cdn.datadome.co": {
+        "name": "DataDome",
+        "category": "essential"
+    },
+    "captcha-delivery.com": {
+        "name": "DataDome",
+        "category": "essential"
+    },
+    "geo.captcha-delivery.com": {
+        "name": "DataDome",
+        "category": "essential"
+    },
+    "perimeterx.net": {
+        "name": "PerimeterX/HUMAN",
+        "category": "essential"
+    },
+    "client.perimeterx.net": {
+        "name": "PerimeterX/HUMAN",
+        "category": "essential"
+    },
+    "px-cdn.net": {
+        "name": "PerimeterX/HUMAN",
+        "category": "essential"
+    },
+    "captcha.px-cdn.net": {
+        "name": "PerimeterX/HUMAN",
+        "category": "essential"
+    },
+    "px-cloud.net": {
+        "name": "PerimeterX/HUMAN",
+        "category": "essential"
+    },
+    "imperva.com": {
+        "name": "Imperva",
+        "category": "essential"
+    },
+    "incapsula.com": {
+        "name": "Imperva",
+        "category": "essential"
+    },
+    "akamai.com": {
+        "name": "Akamai",
+        "category": "essential"
+    },
+    "akamaihd.net": {
+        "name": "Akamai",
+        "category": "essential"
+    },
+    "arkoselabs.com": {
+        "name": "Arkose Labs",
+        "category": "essential"
+    },
+    "client-api.arkoselabs.com": {
+        "name": "Arkose Labs",
+        "category": "essential"
+    },
+    "funcaptcha.com": {
+        "name": "Arkose Labs",
+        "category": "essential"
+    },
+    "geetest.com": {
+        "name": "GeeTest",
+        "category": "essential"
+    },
+    "friendlycaptcha.com": {
+        "name": "Friendly Captcha",
+        "category": "essential"
+    },
+    "stripe.com": {
+        "name": "Stripe",
+        "category": "essential"
+    },
+    "js.stripe.com": {
+        "name": "Stripe",
+        "category": "essential"
+    },
+    "api.stripe.com": {
+        "name": "Stripe",
+        "category": "essential"
+    },
+    "q.stripe.com": {
+        "name": "Stripe",
+        "category": "analytics"
+    },
+    "m.stripe.com": {
+        "name": "Stripe",
+        "category": "analytics"
+    },
+    "r.stripe.com": {
+        "name": "Stripe",
+        "category": "analytics"
+    },
+    "paypal.com": {
+        "name": "PayPal",
+        "category": "essential"
+    },
+    "www.paypal.com": {
+        "name": "PayPal",
+        "category": "essential"
+    },
+    "www.paypalobjects.com": {
+        "name": "PayPal",
+        "category": "essential"
+    },
+    "t.paypal.com": {
+        "name": "PayPal",
+        "category": "analytics"
+    },
+    "braintreegateway.com": {
+        "name": "Braintree",
+        "category": "essential"
+    },
+    "js.braintreegateway.com": {
+        "name": "Braintree",
+        "category": "essential"
+    },
+    "payments.braintree-api.com": {
+        "name": "Braintree",
+        "category": "essential"
+    },
+    "paddle.com": {
+        "name": "Paddle",
+        "category": "essential"
+    },
+    "cdn.paddle.com": {
+        "name": "Paddle",
+        "category": "essential"
+    },
+    "smartlook.com": {
+        "name": "Smartlook",
+        "category": "analytics"
+    },
+    "web-sdk.smartlook.com": {
+        "name": "Smartlook",
+        "category": "analytics"
+    },
+    "inspectlet.com": {
+        "name": "Inspectlet",
+        "category": "analytics"
+    },
+    "cdn.inspectlet.com": {
+        "name": "Inspectlet",
+        "category": "analytics"
+    },
+    "c.clarity.ms": {
+        "name": "Microsoft Clarity",
+        "category": "analytics"
+    },
+    "contentsquare.com": {
+        "name": "Contentsquare",
+        "category": "analytics"
+    },
+    "contentsquare.net": {
+        "name": "Contentsquare",
+        "category": "analytics"
+    },
+    "t.contentsquare.net": {
+        "name": "Contentsquare",
+        "category": "analytics"
+    },
+    "clicktale.net": {
+        "name": "Contentsquare",
+        "category": "analytics"
+    },
+    "cdn.clicktale.net": {
+        "name": "Contentsquare",
+        "category": "analytics"
+    },
+    "decibelinsight.net": {
+        "name": "Decibel",
+        "category": "analytics"
+    },
+    "cdn.decibelinsight.net": {
+        "name": "Decibel",
+        "category": "analytics"
+    },
+    "glassboxdigital.io": {
+        "name": "Glassbox",
+        "category": "analytics"
+    },
+    "cdn.glassboxdigital.io": {
+        "name": "Glassbox",
+        "category": "analytics"
+    },
+    "sessioncam.com": {
+        "name": "SessionCam",
+        "category": "analytics"
+    },
+    "d2oh4tlt9mrke9.cloudfront.net": {
+        "name": "SessionCam",
+        "category": "analytics"
+    },
+    "quantummetric.com": {
+        "name": "Quantum Metric",
+        "category": "analytics"
+    },
+    "cdn.quantummetric.com": {
+        "name": "Quantum Metric",
+        "category": "analytics"
+    },
+    "convert.com": {
+        "name": "Convert",
+        "category": "analytics"
+    },
+    "cdn-4.convertexperiments.com": {
+        "name": "Convert",
+        "category": "analytics"
+    },
+    "kameleoon.com": {
+        "name": "Kameleoon",
+        "category": "analytics"
+    },
+    "static.kameleoon.com": {
+        "name": "Kameleoon",
+        "category": "analytics"
+    },
+    "conductrics.com": {
+        "name": "Conductrics",
+        "category": "analytics"
+    },
+    "sitespect.com": {
+        "name": "SiteSpect",
+        "category": "analytics"
+    },
+    "mutinyhq.com": {
+        "name": "Mutiny",
+        "category": "marketing"
+    },
+    "client.mutinyhq.io": {
+        "name": "Mutiny",
+        "category": "marketing"
+    },
+    "intellimize.com": {
+        "name": "Intellimize",
+        "category": "analytics"
+    },
+    "cdn.intellimize.co": {
+        "name": "Intellimize",
+        "category": "analytics"
+    },
+    "ensighten.com": {
+        "name": "Ensighten",
+        "category": "analytics"
+    },
+    "nexus.ensighten.com": {
+        "name": "Ensighten",
+        "category": "analytics"
+    },
+    "signal.co": {
+        "name": "Signal",
+        "category": "analytics"
+    },
+    "scripts.demandbase.com": {
+        "name": "Demandbase",
+        "category": "marketing"
+    },
+    "demandbase.com": {
+        "name": "Demandbase",
+        "category": "marketing"
+    },
+    "tag.demandbase.com": {
+        "name": "Demandbase",
+        "category": "marketing"
+    },
+    "api.demandbase.com": {
+        "name": "Demandbase",
+        "category": "marketing"
+    },
+    "feefo.com": {
+        "name": "Feefo",
+        "category": "marketing"
+    },
+    "api.feefo.com": {
+        "name": "Feefo",
+        "category": "marketing"
+    },
+    "reevoo.com": {
+        "name": "Reevoo",
+        "category": "marketing"
+    },
+    "cdn.rkreviews.com": {
+        "name": "Reevoo",
+        "category": "marketing"
+    },
+    "okendo.io": {
+        "name": "Okendo",
+        "category": "marketing"
+    },
+    "d3hw6dc1ow8pp2.cloudfront.net": {
+        "name": "Okendo",
+        "category": "marketing"
+    },
+    "fera.ai": {
+        "name": "Fera",
+        "category": "marketing"
+    },
+    "cdn.fera.ai": {
+        "name": "Fera",
+        "category": "marketing"
+    },
+    "reviews.io": {
+        "name": "Reviews.io",
+        "category": "marketing"
+    },
+    "widget.reviews.io": {
+        "name": "Reviews.io",
+        "category": "marketing"
+    },
+    "birdeye.com": {
+        "name": "Birdeye",
+        "category": "marketing"
+    },
+    "kissmetrics.io": {
+        "name": "Kissmetrics",
+        "category": "analytics"
+    },
+    "scripts.kissmetrics.com": {
+        "name": "Kissmetrics",
+        "category": "analytics"
+    },
+    "woopra.com": {
+        "name": "Woopra",
+        "category": "analytics"
+    },
+    "static.woopra.com": {
+        "name": "Woopra",
+        "category": "analytics"
+    },
+    "clicky.com": {
+        "name": "Clicky",
+        "category": "analytics"
+    },
+    "static.getclicky.com": {
+        "name": "Clicky",
+        "category": "analytics"
+    },
+    "statcounter.com": {
+        "name": "StatCounter",
+        "category": "analytics"
+    },
+    "c.statcounter.com": {
+        "name": "StatCounter",
+        "category": "analytics"
+    },
+    "gaug.es": {
+        "name": "Gauges",
+        "category": "analytics"
+    },
+    "secure.gaug.es": {
+        "name": "Gauges",
+        "category": "analytics"
+    },
+    "snowplowanalytics.com": {
+        "name": "Snowplow",
+        "category": "analytics"
+    },
+    "piwik.pro": {
+        "name": "Piwik PRO",
+        "category": "analytics"
+    },
+    "keen.io": {
+        "name": "Keen IO",
+        "category": "analytics"
+    },
+    "api.keen.io": {
+        "name": "Keen IO",
+        "category": "analytics"
+    },
+    "mc.yandex.ru": {
+        "name": "Yandex Metrica",
+        "category": "analytics"
+    },
+    "mc.yandex.com": {
+        "name": "Yandex Metrica",
+        "category": "analytics"
+    },
+    "hm.baidu.com": {
+        "name": "Baidu Analytics",
+        "category": "analytics"
+    },
+    "sendgrid.net": {
+        "name": "SendGrid",
+        "category": "marketing"
+    },
+    "sendgrid.com": {
+        "name": "SendGrid",
+        "category": "marketing"
+    },
+    "brevo.com": {
+        "name": "Brevo",
+        "category": "marketing"
+    },
+    "sibautomation.com": {
+        "name": "Brevo",
+        "category": "marketing"
+    },
+    "aweber.com": {
+        "name": "AWeber",
+        "category": "marketing"
+    },
+    "forms.aweber.com": {
+        "name": "AWeber",
+        "category": "marketing"
+    },
+    "getresponse.com": {
+        "name": "GetResponse",
+        "category": "marketing"
+    },
+    "app.getresponse.com": {
+        "name": "GetResponse",
+        "category": "marketing"
+    },
+    "constantcontact.com": {
+        "name": "Constant Contact",
+        "category": "marketing"
+    },
+    "campaignmonitor.com": {
+        "name": "Campaign Monitor",
+        "category": "marketing"
+    },
+    "createsend.com": {
+        "name": "Campaign Monitor",
+        "category": "marketing"
+    },
+    "iterable.com": {
+        "name": "Iterable",
+        "category": "marketing"
+    },
+    "js.iterable.com": {
+        "name": "Iterable",
+        "category": "marketing"
+    },
+    "sailthru.com": {
+        "name": "Sailthru",
+        "category": "marketing"
+    },
+    "ak.sail-horizon.com": {
+        "name": "Sailthru",
+        "category": "marketing"
+    },
+    "listrak.com": {
+        "name": "Listrak",
+        "category": "marketing"
+    },
+    "cdn.listrakbi.com": {
+        "name": "Listrak",
+        "category": "marketing"
+    },
+    "emarsys.com": {
+        "name": "Emarsys",
+        "category": "marketing"
+    },
+    "cdn.emarsys.net": {
+        "name": "Emarsys",
+        "category": "marketing"
+    },
+    "ortto.com": {
+        "name": "Ortto",
+        "category": "marketing"
+    },
+    "assets.ortto.com": {
+        "name": "Ortto",
+        "category": "marketing"
+    },
+    "retention.com": {
+        "name": "Retention.com",
+        "category": "marketing"
+    },
+    "doubleclick.com": {
+        "name": "Google DV360",
+        "category": "marketing"
+    },
+    "cm.g.doubleclick.net": {
+        "name": "Google DV360",
+        "category": "marketing"
+    },
+    "prebid.org": {
+        "name": "Prebid",
+        "category": "marketing"
+    },
+    "aps.amazon.com": {
+        "name": "Amazon Publisher Services",
+        "category": "marketing"
+    },
+    "c.amazon-adsystem.com": {
+        "name": "Amazon Publisher Services",
+        "category": "marketing"
+    },
+    "lotame.com": {
+        "name": "Lotame",
+        "category": "marketing"
+    },
+    "weborama.com": {
+        "name": "Weborama",
+        "category": "marketing"
+    },
+    "cstatic.weborama.fr": {
+        "name": "Weborama",
+        "category": "marketing"
+    },
+    "rhythmone.com": {
+        "name": "RhythmOne",
+        "category": "marketing"
+    },
+    "unrulymedia.com": {
+        "name": "Unruly",
+        "category": "marketing"
+    },
+    "raptive.com": {
+        "name": "Raptive",
+        "category": "marketing"
+    },
+    "mediavine.com": {
+        "name": "Mediavine",
+        "category": "marketing"
+    },
+    "scripts.mediavine.com": {
+        "name": "Mediavine",
+        "category": "marketing"
+    },
+    "ezoic.net": {
+        "name": "Ezoic",
+        "category": "marketing"
+    },
+    "go.ezodn.com": {
+        "name": "Ezoic",
+        "category": "marketing"
+    },
+    "qualified.com": {
+        "name": "Qualified",
+        "category": "marketing"
+    },
+    "js.qualified.com": {
+        "name": "Qualified",
+        "category": "marketing"
+    },
+    "clearbit.com": {
+        "name": "Clearbit",
+        "category": "analytics"
+    },
+    "x.clearbitjs.com": {
+        "name": "Clearbit",
+        "category": "analytics"
+    },
+    "6sense.com": {
+        "name": "6sense",
+        "category": "marketing"
+    },
+    "j.6sc.co": {
+        "name": "6sense",
+        "category": "marketing"
+    },
+    "6sc.co": {
+        "name": "6sense",
+        "category": "marketing"
+    },
+    "bombora.com": {
+        "name": "Bombora",
+        "category": "marketing"
+    },
+    "ml314.com": {
+        "name": "Bombora",
+        "category": "marketing"
+    },
+    "zoominfo.com": {
+        "name": "ZoomInfo",
+        "category": "marketing"
+    },
+    "ws.zoominfo.com": {
+        "name": "ZoomInfo",
+        "category": "marketing"
+    },
+    "salesloft.com": {
+        "name": "Salesloft",
+        "category": "marketing"
+    },
+    "gong.io": {
+        "name": "Gong",
+        "category": "analytics"
+    },
+    "maps.googleapis.com": {
+        "name": "Google Maps",
+        "category": "functional"
+    },
+    "maps.google.com": {
+        "name": "Google Maps",
+        "category": "functional"
+    },
+    "fonts.googleapis.com": {
+        "name": "Google Fonts",
+        "category": "functional"
+    },
+    "fonts.gstatic.com": {
+        "name": "Google Fonts",
+        "category": "functional"
+    },
+    "gravatar.com": {
+        "name": "Gravatar",
+        "category": "functional"
+    },
+    "secure.gravatar.com": {
+        "name": "Gravatar",
+        "category": "functional"
+    },
+    "twitch.tv": {
+        "name": "Twitch",
+        "category": "functional"
+    },
+    "embed.twitch.tv": {
+        "name": "Twitch",
+        "category": "functional"
+    },
+    "static.twitchcdn.net": {
+        "name": "Twitch",
+        "category": "functional"
+    },
+    "soundcloud.com": {
+        "name": "SoundCloud",
+        "category": "functional"
+    },
+    "w.soundcloud.com": {
+        "name": "SoundCloud",
+        "category": "functional"
+    }
+}

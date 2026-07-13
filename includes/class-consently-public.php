@@ -101,8 +101,10 @@ class Consently_Public {
 			$attrs .= ' data-testmode="true"';
 		}
 
-		// Insert the attributes before the closing ">" of the opening tag.
-		return preg_replace( '/(<script\b[^>]*?)(\s*>)/', '$1' . $attrs . '$2', $tag, 1 );
+		// $tag holds the "before" inline script, the src tag and the "after" inline
+		// script concatenated together, so match on src to land the attributes on
+		// the consently.js tag rather than on the inline script that precedes it.
+		return preg_replace( '#(<script\b[^>]*\bsrc=[^>]*?)(\s*/?>)#i', '$1' . $attrs . '$2', $tag, 1 );
 	}
 
 	/**

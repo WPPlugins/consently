@@ -4,7 +4,7 @@ Tags: gdpr, cookie consent, ccpa, privacy, consent management
 Requires at least: 5.9
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.0.9
+Stable tag: 1.0.10
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -58,11 +58,25 @@ By using this plugin, you agree to Consently's [Terms of Service](https://consen
 
 == Installation ==
 
-1. Upload the `consently` folder to `/wp-content/plugins/`
-2. Activate the plugin through the 'Plugins' menu in WordPress
-3. Go to the Consently settings page
-4. Enter your API key (get one from your [Consently Dashboard](https://app.consently.net))
-5. Click Connect - the banner will go live immediately
+= From your WordPress dashboard =
+
+1. Go to **Plugins > Add New** and search for "Consently"
+2. Click **Install Now**, then **Activate**
+3. Go to **Consently** in the admin menu
+4. Enter your API key and click **Connect**
+
+Your site is registered automatically and the consent banner goes live immediately - no theme edits or template changes needed.
+
+= Manual installation =
+
+1. Download the plugin ZIP from this page
+2. Go to **Plugins > Add New > Upload Plugin**, choose the ZIP, and click **Install Now** (or extract the `consently` folder into `/wp-content/plugins/`)
+3. Activate the plugin through the **Plugins** menu
+4. Follow steps 3-4 above
+
+= Where do I get an API key? =
+
+Sign up free at [consently.net](https://consently.net), then copy the API key from your [Consently Dashboard](https://app.consently.net). A free account is enough to connect your site, show the banner, and run cookie scans.
 
 == Frequently Asked Questions ==
 
@@ -94,6 +108,10 @@ Yes. Network activation makes the plugin available across all sites. Each subsit
 4. Diagnostics - full system status for troubleshooting
 
 == Changelog ==
+
+
+= 1.0.10 =
+* Fixed the consent banner failing to load on sites with Google Consent Mode enabled.
 
 = 1.0.9 =
 * Moved the local cookie-scanner tracker-domain reference list from a PHP file into a plain JSON data file, to make clear it is local reference data and not a set of external services.
@@ -146,6 +164,10 @@ Yes. Network activation makes the plugin available across all sites. Each subsit
 * Multisite support with a network admin page.
 
 == Upgrade Notice ==
+
+
+= 1.0.10 =
+Fixed the consent banner failing to load on sites with Google Consent Mode enabled.
 
 = 1.0.9 =
 Stores the local scanner's tracker-domain reference list as a plain JSON data file.

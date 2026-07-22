@@ -265,6 +265,46 @@
 					bannerId ? '<code>' + escapeHtml(bannerId) + '</code>' : '<em>Not set</em>'
 				);
 
+				// Registered domains — the addresses where consent can be recorded.
+				var dom = d.domains || {};
+				var $domains = $('#consently-remote-domains');
+				var known = dom.known || [];
+				var registered = dom.registered || [];
+				var html = '';
+
+				if (known.length > 0) {
+					html += '<ul style="margin:0;">' + known.map(function (domain) {
+						var line = '<li><code>' + escapeHtml(domain) + '</code>';
+						if (registered.indexOf(domain) !== -1) {
+							line += ' <span style="color:#00a32a;">&mdash; just registered</span>';
+						} else if (domain === dom.current) {
+							line += ' <span style="color:#646970;">&mdash; you are here</span>';
+						}
+						return line + '</li>';
+					}).join('') + '</ul>';
+
+					html += '<p class="description">Visitors can record consent on these addresses.';
+					if (dom.checked_ago) {
+						html += ' ' + escapeHtml(dom.checked_ago) + '.';
+					}
+					html += '</p>';
+				} else {
+					html += '<em>No domains registered yet.</em>';
+				}
+
+				if (dom.error) {
+					html += '<p class="description" style="color:#b32d2e;">' + escapeHtml(dom.error) + '</p>';
+				} else if (dom.current && !dom.current_registered) {
+					html += '<p class="description" style="color:#b32d2e;"><strong>You are viewing this page on ' +
+						'<code>' + escapeHtml(dom.current) + '</code>, which is not registered.</strong><br>' +
+						(dom.can_register
+							? 'Consent cannot be recorded there yet. Click "Sync Now" to register it.'
+							: 'Consent cannot be recorded there. This address is not a public domain, so it cannot be registered.') +
+						'</p>';
+				}
+
+				$domains.html(html);
+
 				// Compliance Framework.
 				var framework = d.compliance_framework || '';
 				$('#consently-remote-framework').text(

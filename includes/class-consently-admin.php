@@ -42,6 +42,7 @@ class Consently_Admin {
 	public function register_hooks() {
 		add_action( 'admin_menu', array( $this, 'add_admin_menu' ) );
 		add_action( 'admin_init', array( $this, 'register_settings' ) );
+		add_action( 'admin_init', array( $this, 'maybe_sync_site_domain' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_assets' ) );
 		add_action( 'admin_notices', array( $this, 'show_admin_notices' ) );
 
@@ -252,6 +253,26 @@ class Consently_Admin {
 			<?php
 		}
 
+		// Domain registration failed notice. Not dismissible: until the address is
+		// registered, visitors on it cannot record consent.
+		$failed_domain = get_transient( 'consently_domain_sync_failed' );
+		if ( $failed_domain ) {
+			?>
+			<div class="notice notice-error consently-notice">
+				<p>
+					<strong><?php esc_html_e( 'Consently:', 'consently' ); ?></strong>
+					<?php
+					printf(
+						/* translators: %s: the site address that could not be registered */
+						esc_html__( 'Your site address (%s) could not be registered with Consently. Until it is, visitors on this address will not be able to accept or reject consent. Use "Sync Now" to try again.', 'consently' ),
+						'<code>' . esc_html( $failed_domain ) . '</code>'
+					);
+					?>
+				</p>
+			</div>
+			<?php
+		}
+
 		// WP Consent API not installed notice.
 		$wp_consent_api_enabled = get_option( 'consently_wp_consent_api', '0' );
 		if ( '1' === $wp_consent_api_enabled && ! function_exists( 'wp_set_consent' ) && ! in_array( 'wp_consent_api_missing', $dismissed, true ) ) {
@@ -328,6 +349,11 @@ class Consently_Admin {
 
 			update_option( 'consently_connection_status', 'connected' );
 
+			// The site was just created under this address, so it is the one that
+			// accepts consent. maybe_sync_site_domain() compares against this set to
+			// detect a custom domain attached later.
+			$this->store_known_domains( $this->normalize_domain_list( array( home_url() ) ) );
+
 			// Clear config cache so fresh data is fetched.
 			$this->api->clear_cache();
 
@@ -354,11 +380,13 @@ class Consently_Admin {
 		delete_option( 'consently_banner_id' );
 		delete_option( 'consently_account_email' );
 		delete_option( 'consently_plan_tier' );
+		delete_option( 'consently_known_domains' );
 
 		update_option( 'consently_connection_status', 'disconnected' );
 
 		// Clear config cache.
 		$this->api->clear_cache();
+		delete_transient( 'consently_domain_sync_failed' );
 
 		wp_send_json_success( array( 'message' => __( 'Disconnected successfully.', 'consently' ) ) );
 	}
@@ -390,7 +418,256 @@ class Consently_Admin {
 	}
 
 	/**
+	 * Register the current site address with Consently if it has changed.
+	 *
+	 * The site is registered with Consently under the address it had when the API key
+	 * was entered. If the address changes afterwards — typically when a custom domain
+	 * is pointed at a site that was created on a hosting provider's subdomain — the
+	 * banner keeps rendering but consent submissions are rejected, because Consently
+	 * does not know the new domain. Detect that drift and register the new address.
+	 *
+	 * Runs at most one API call per address change, not per page load.
+	 */
+	public function maybe_sync_site_domain() {
+		// admin-ajax.php also fires admin_init; the AJAX handlers that care about the
+		// address register it themselves, so skip to avoid a duplicate call.
+		if ( wp_doing_ajax() ) {
+			return;
+		}
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+
+		if ( get_option( 'consently_connection_status', 'disconnected' ) !== 'connected' ) {
+			return;
+		}
+
+		$site_id = get_option( 'consently_site_id', '' );
+		if ( empty( $site_id ) ) {
+			return;
+		}
+
+		$current = home_url();
+
+		// Already registered — nothing to do. Comparing against the whole set rather
+		// than a single last-used address matters when home_url() resolves differently
+		// per hostname, which would otherwise re-sync on every switch between them.
+		if ( in_array( $this->normalize_domain( $current ), $this->get_known_domains(), true ) ) {
+			return;
+		}
+
+		// Do not retry the same failing address on every admin page load. "Sync Now"
+		// always retries explicitly.
+		if ( get_transient( 'consently_domain_sync_failed' ) === $current ) {
+			return;
+		}
+
+		// Only the configured address is registered automatically. The address being
+		// browsed is registered on an explicit "Sync Now", never as a side effect of
+		// opening an admin page.
+		$result = $this->sync_site_domains( $site_id, array( $current ) );
+
+		if ( ! $result['success'] ) {
+			set_transient( 'consently_domain_sync_failed', $current, DAY_IN_SECONDS );
+		}
+	}
+
+	/**
+	 * Normalize an address the way the Consently API does, so local comparisons
+	 * against the registered set agree with the server.
+	 *
+	 * Forces https, drops "www.", default ports, query, fragment and trailing slash.
+	 * If this ever diverges from the server the cost is a redundant API call, not a
+	 * wrong result — the server remains authoritative.
+	 *
+	 * @param string $url Address to normalize.
+	 * @return string Normalized address, or '' if unusable.
+	 */
+	private function normalize_domain( $url ) {
+		$url = strtolower( trim( (string) $url ) );
+
+		if ( '' === $url ) {
+			return '';
+		}
+
+		if ( ! preg_match( '#^https?://#', $url ) ) {
+			$url = 'https://' . $url;
+		}
+
+		$parts = wp_parse_url( $url );
+		if ( empty( $parts['host'] ) ) {
+			return '';
+		}
+
+		$result = 'https://' . preg_replace( '#^www\.#', '', $parts['host'] );
+
+		if ( ! empty( $parts['port'] ) && ! in_array( (int) $parts['port'], array( 80, 443 ), true ) ) {
+			$result .= ':' . (int) $parts['port'];
+		}
+
+		$path = isset( $parts['path'] ) ? rtrim( $parts['path'], '/' ) : '';
+		if ( '' !== $path ) {
+			$result .= $path;
+		}
+
+		return $result;
+	}
+
+	/**
+	 * Normalize a list of addresses, dropping blanks and duplicates.
+	 *
+	 * @param array $domains Addresses.
+	 * @return array Normalized, unique, re-indexed.
+	 */
+	private function normalize_domain_list( $domains ) {
+		if ( ! is_array( $domains ) ) {
+			return array();
+		}
+
+		$normalized = array_map( array( $this, 'normalize_domain' ), $domains );
+
+		return array_values( array_unique( array_filter( $normalized ) ) );
+	}
+
+	/**
+	 * The address this admin page is being served on, normalized.
+	 *
+	 * Used to tell the administrator which address they are looking at. It is not
+	 * necessarily home_url(): a custom domain mapped at the host does not rewrite
+	 * the WordPress address by itself.
+	 *
+	 * @return string Normalized address, or '' if unavailable.
+	 */
+	private function get_browsed_domain() {
+		$host = isset( $_SERVER['HTTP_HOST'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ) ) : '';
+
+		return '' !== $host ? $this->normalize_domain( 'https://' . $host ) : '';
+	}
+
+	/**
+	 * Whether the browsed address is one we are willing to register.
+	 *
+	 * The host header is supplied by the client, and Consently registers a domain
+	 * to the first site that claims it, with no ownership check — so an address
+	 * claimed by accident is not merely noise, it locks the rightful owner out.
+	 * Only register addresses that could plausibly be a real public site: reject
+	 * IP addresses, single-label hosts, and development-only TLDs.
+	 *
+	 * @param string $domain Normalized address.
+	 * @return bool
+	 */
+	private function is_registrable_domain( $domain ) {
+		if ( '' === $domain ) {
+			return false;
+		}
+
+		$host = wp_parse_url( $domain, PHP_URL_HOST );
+		if ( empty( $host ) ) {
+			return false;
+		}
+
+		// Bare IPv4/IPv6 addresses are never a site's public domain.
+		if ( filter_var( trim( $host, '[]' ), FILTER_VALIDATE_IP ) ) {
+			return false;
+		}
+
+		// Single-label hosts ("localhost", "wordpress") cannot be public.
+		if ( false === strpos( $host, '.' ) ) {
+			return false;
+		}
+
+		$parts = explode( '.', $host );
+		$tld   = strtolower( (string) end( $parts ) );
+
+		return ! in_array( $tld, array( 'local', 'test', 'internal', 'invalid', 'localhost', 'example' ), true );
+	}
+
+	/**
+	 * Addresses currently known to accept consent for this site.
+	 *
+	 * @return array Normalized addresses.
+	 */
+	private function get_known_domains() {
+		$stored = get_option( 'consently_known_domains', array() );
+
+		return isset( $stored['domains'] ) && is_array( $stored['domains'] ) ? $stored['domains'] : array();
+	}
+
+	/**
+	 * Persist the known address set so the settings screen can render it without
+	 * an API call, and record when it was last confirmed.
+	 *
+	 * @param array $domains Normalized addresses.
+	 */
+	private function store_known_domains( $domains ) {
+		update_option( 'consently_known_domains', array(
+			'domains'    => $domains,
+			'checked_at' => time(),
+		) );
+	}
+
+	/**
+	 * Register an address with Consently and refresh the stored address set.
+	 *
+	 * The registration response lists alias domains only — the site's primary
+	 * address is not among them — so the primary is read from the site config
+	 * (transient-cached, so usually without a request) to keep the stored set
+	 * complete. Shared by the automatic check and the "Sync Now" button.
+	 *
+	 * @param string $site_id Site ID.
+	 * @param array  $domains Addresses to register.
+	 * @return array {
+	 *     @type bool   $success    Whether the call succeeded.
+	 *     @type string $error      Error message when it did not.
+	 *     @type array  $registered Addresses newly added by this call.
+	 *     @type array  $known      Every address that now accepts consent.
+	 * }
+	 */
+	private function sync_site_domains( $site_id, $domains ) {
+		$out = array(
+			'success'    => false,
+			'error'      => '',
+			'registered' => array(),
+			'known'      => $this->get_known_domains(),
+		);
+
+		$result = $this->api->sync_domains( $site_id, $domains );
+
+		if ( empty( $result['success'] ) ) {
+			$out['error'] = isset( $result['error'] ) ? $result['error'] : __( 'Could not register the site address.', 'consently' );
+			return $out;
+		}
+
+		$data    = isset( $result['data'] ) && is_array( $result['data'] ) ? $result['data'] : array();
+		$aliases = isset( $data['aliases'] ) && is_array( $data['aliases'] ) ? $data['aliases'] : array();
+
+		$primary = '';
+		$config  = $this->api->get_site_config( $site_id );
+		if ( ! empty( $config['success'] ) && ! empty( $config['data']['site_url'] ) ) {
+			$primary = $config['data']['site_url'];
+		}
+
+		// Derive the set from what the API reports, never from what was sent: a domain
+		// already claimed by another website is skipped silently, and assuming it
+		// registered would clear the warning while consent still failed there.
+		$known = array_merge( '' !== $primary ? array( $primary ) : array(), $aliases );
+
+		$out['success']    = true;
+		$out['registered'] = $this->normalize_domain_list( isset( $data['registered'] ) ? $data['registered'] : array() );
+		$out['known']      = $this->normalize_domain_list( $known );
+
+		$this->store_known_domains( $out['known'] );
+		delete_transient( 'consently_domain_sync_failed' );
+
+		return $out;
+	}
+
+	/**
 	 * AJAX handler: Sync site configuration from Consently API.
+	 *
+	 * Pushes the current site address before pulling configuration, so that clicking
+	 * "Sync Now" also registers a newly attached custom domain.
 	 */
 	public function ajax_sync_config() {
 		check_ajax_referer( 'consently_admin_nonce', 'nonce' );
@@ -405,14 +682,64 @@ class Consently_Admin {
 			wp_send_json_error( array( 'message' => __( 'Site is not connected. Please connect first.', 'consently' ) ) );
 		}
 
+		$current = home_url();
+		$to_sync = array( $current );
+
+		// Register the address the administrator is actually on as well. Where a
+		// custom domain is mapped at the host, home_url() can still report the old
+		// provider address, and registering only that would leave consent broken on
+		// the domain visitors use — with no way to fix it from here.
+		$browsed = $this->get_browsed_domain();
+		if ( $this->is_registrable_domain( $browsed ) && $this->normalize_domain( $current ) !== $browsed ) {
+			$to_sync[] = $browsed;
+		}
+
+		$domain_result = $this->sync_site_domains( $site_id, $to_sync );
+
+		if ( ! $domain_result['success'] ) {
+			set_transient( 'consently_domain_sync_failed', $current, DAY_IN_SECONDS );
+		}
+
 		$result = $this->api->get_site_config( $site_id );
 
 		if ( $result['success'] ) {
-			wp_send_json_success( $result['data'] );
+			$payload            = is_array( $result['data'] ) ? $result['data'] : array();
+			$payload['domains'] = $this->get_domains_view( $domain_result );
+			wp_send_json_success( $payload );
 		} else {
 			$error_message = isset( $result['error'] ) ? $result['error'] : __( 'Failed to sync configuration.', 'consently' );
 			wp_send_json_error( array( 'message' => $error_message ) );
 		}
+	}
+
+	/**
+	 * Build the view model for the registered-domains panel.
+	 *
+	 * Used both when rendering the settings screen (from stored state, no request)
+	 * and when replying to "Sync Now" (from the fresh result).
+	 *
+	 * @param array|null $sync_result Result of sync_site_domains(), when one just ran.
+	 * @return array
+	 */
+	public function get_domains_view( $sync_result = null ) {
+		$stored     = get_option( 'consently_known_domains', array() );
+		$checked_at = isset( $stored['checked_at'] ) ? (int) $stored['checked_at'] : 0;
+
+		$known = is_array( $sync_result ) ? $sync_result['known'] : $this->get_known_domains();
+
+		$current = $this->get_browsed_domain();
+
+		return array(
+			'known'              => $known,
+			'registered'         => is_array( $sync_result ) ? $sync_result['registered'] : array(),
+			'error'              => is_array( $sync_result ) ? $sync_result['error'] : '',
+			'current'            => $current,
+			'current_registered' => ( '' !== $current && in_array( $current, $known, true ) ),
+			'can_register'       => $this->is_registrable_domain( $current ),
+			'checked_at'         => $checked_at,
+			/* translators: %s: human-readable time difference, e.g. "5 mins" */
+			'checked_ago'        => $checked_at ? sprintf( __( 'Last checked %s ago', 'consently' ), human_time_diff( $checked_at, time() ) ) : '',
+		);
 	}
 
 	/**

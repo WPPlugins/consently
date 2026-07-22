@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Consently - Cookie Consent & Compliance
  * Description:       GDPR, CCPA & TCF v2.3 compliant cookie consent banner powered by Consently. Manage cookie consent, script blocking, and privacy compliance from your Consently dashboard.
- * Version:           1.0.10
+ * Version:           1.0.11
  * Requires at least: 5.9
  * Requires PHP:      7.4
  * Author:            Consently
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CONSENTLY_VERSION', '1.0.10' );
+define( 'CONSENTLY_VERSION', '1.0.11' );
 define( 'CONSENTLY_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CONSENTLY_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'CONSENTLY_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );

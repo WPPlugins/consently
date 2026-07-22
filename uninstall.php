@@ -20,6 +20,7 @@ function consently_delete_site_options() {
 		'consently_account_email',
 		'consently_plan_tier',
 		'consently_connection_status',
+		'consently_known_domains',
 		'consently_test_mode',
 		'consently_skip_admins',
 		'consently_auto_scan',
@@ -42,6 +43,7 @@ function consently_delete_site_options() {
 	delete_transient( 'consently_cache_compat_status' );
 	delete_transient( 'consently_rescan_notice' );
 	delete_transient( 'consently_autoscan_notice' );
+	delete_transient( 'consently_domain_sync_failed' );
 }
 
 // Handle multisite.

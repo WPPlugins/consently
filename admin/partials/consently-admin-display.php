@@ -582,6 +582,48 @@ $masked_key        = ! empty( $api_key ) ? str_repeat( '*', max( 0, strlen( $api
 							</td>
 						</tr>
 						<tr>
+							<th scope="row"><?php esc_html_e( 'Registered Domains', 'consently' ); ?></th>
+							<td id="consently-remote-domains">
+								<?php
+								$domains_view = $this->get_domains_view();
+
+								if ( empty( $domains_view['known'] ) ) {
+									echo '<em>' . esc_html__( 'Not checked yet. Click "Sync Now" to register this address.', 'consently' ) . '</em>';
+								} else {
+									echo '<ul style="margin:0;">';
+									foreach ( $domains_view['known'] as $domain ) {
+										echo '<li><code>' . esc_html( $domain ) . '</code>';
+										if ( $domain === $domains_view['current'] ) {
+											echo ' <span style="color:#646970;">' . esc_html__( '— you are here', 'consently' ) . '</span>';
+										}
+										echo '</li>';
+									}
+									echo '</ul>';
+
+									echo '<p class="description">' . esc_html__( 'Visitors can record consent on these addresses.', 'consently' );
+									if ( ! empty( $domains_view['checked_ago'] ) ) {
+										echo ' ' . esc_html( $domains_view['checked_ago'] ) . '.';
+									}
+									echo '</p>';
+								}
+
+								if ( ! empty( $domains_view['current'] ) && ! $domains_view['current_registered'] ) {
+									echo '<p class="description" style="color:#b32d2e;"><strong>';
+									printf(
+										/* translators: %s: the address the admin is currently being viewed on */
+										esc_html__( 'You are viewing this page on %s, which is not registered.', 'consently' ),
+										'<code>' . esc_html( $domains_view['current'] ) . '</code>'
+									);
+									echo '</strong><br>';
+									echo $domains_view['can_register']
+										? esc_html__( 'Consent cannot be recorded there yet. Click "Sync Now" to register it.', 'consently' )
+										: esc_html__( 'Consent cannot be recorded there. This address is not a public domain, so it cannot be registered.', 'consently' );
+									echo '</p>';
+								}
+								?>
+							</td>
+						</tr>
+						<tr>
 							<th scope="row"><?php esc_html_e( 'Compliance Framework', 'consently' ); ?></th>
 							<td id="consently-remote-framework">
 								<?php if ( ! empty( $rc_framework ) ) : ?>

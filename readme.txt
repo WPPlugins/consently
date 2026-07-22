@@ -4,7 +4,7 @@ Tags: gdpr, cookie consent, ccpa, privacy, consent management
 Requires at least: 5.9
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.0.10
+Stable tag: 1.0.11
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,10 +40,11 @@ This plugin connects to the **Consently** consent management platform ([consentl
 
 **1. Consently API - api.consently.net**
 
-All API calls are triggered by an explicit user action in the WordPress admin and authenticate with the API key you enter. No API calls are made on plugin activation or on front-end page loads.
+All API calls authenticate with the API key you enter and are made from the WordPress admin only. Almost all are triggered by an explicit action of yours; the one exception is the site address registration described below, which runs automatically when your site address changes. No API calls are made on plugin activation or on front-end page loads.
 
 * `POST /api/wp/connect` - Triggered when you click "Connect". Sends your site URL, site name, WordPress version, and the plugin version to register the site.
 * `GET /api/wp/site-config/{site_id}` - Triggered when you connect or refresh configuration. Sends the site ID; retrieves your banner ID and script-blocking configuration.
+* `POST /api/wp/domains` - Sends the site ID and your current site address so consent can be recorded from it. Triggered when you click "Sync Now", and automatically (once per change) when your site address differs from the one already registered — for example when you point a custom domain at a site first created on a hosting provider's subdomain.
 * `POST /api/v1/scans` - Triggered when you start a cookie scan. Sends the website ID and the page URLs to scan.
 * `GET /api/v1/scans/{id}` - Triggered while a scan is running, to poll its status. Sends the scan ID.
 * `POST` and `GET /api/v1/websites/{id}/cookies` - Triggered when you sync scan results. Sends and retrieves cookie records (name, domain, category, etc.).
@@ -76,7 +77,7 @@ Your site is registered automatically and the consent banner goes live immediate
 
 = Where do I get an API key? =
 
-Sign up free at [consently.net](https://consently.net), then copy the API key from your [Consently Dashboard](https://app.consently.net). A free account is enough to connect your site, show the banner, and run cookie scans.
+Sign up at [consently.net](https://consently.net), then copy the API key from your [Consently Dashboard](https://app.consently.net). Connecting your site starts a 14-day free trial, which includes the consent banner, cookie scanning, and consent recording.
 
 == Frequently Asked Questions ==
 
@@ -86,7 +87,7 @@ Yes. This plugin connects to the Consently platform where you configure your con
 
 = Is this plugin free? =
 
-Yes. The WordPress plugin is free, and a free Consently account is sufficient to use it - you can connect your site, display the consent banner, and run cookie scans on the free plan. Consently also offers paid plans with higher limits and additional platform features. See [consently.net/pricing](https://consently.net/pricing) for details.
+Yes. The WordPress plugin is free to install and use. When you connect it to Consently, you'll receive a 14-day free trial with access to features such as the consent banner, cookie scanning, and consent recording. After the trial ends, the plugin remains active, and you can still manage WordPress-related settings, but features like consent recording and requesting new cookie scans require a paid Consently plan. See [consently.net/pricing](https://consently.net/pricing) for details.
 
 = Does it work with caching plugins? =
 
@@ -108,6 +109,10 @@ Yes. Network activation makes the plugin available across all sites. Each subsit
 4. Diagnostics - full system status for troubleshooting
 
 == Changelog ==
+
+
+= 1.0.11 =
+* Consent now works on custom domains added after you connect. Visitors could previously see the banner but hit an error when accepting or rejecting. The settings page now lists every domain where consent can be recorded, and warns if the address you are viewing is not registered. "Sync Now" now registers your current site address, not just refreshes your configuration.
 
 
 = 1.0.10 =
@@ -164,6 +169,10 @@ Yes. Network activation makes the plugin available across all sites. Each subsit
 * Multisite support with a network admin page.
 
 == Upgrade Notice ==
+
+
+= 1.0.11 =
+Consent now works on custom domains added after you connect. Visitors could previously see the banner but hit an error when accepting or rejecting. The settings page now lists every domain where consent can be recorded, and warns if the address you are viewing is not registered. "Sync Now" now registers your current site address, not just refreshes your configuration.
 
 
 = 1.0.10 =

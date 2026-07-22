@@ -96,6 +96,27 @@ class Consently_Api {
 	}
 
 	/**
+	 * Register the site's current domain(s) with Consently as alias domains.
+	 *
+	 * The site is registered at connect time under whatever home_url() was then. On
+	 * hosts like Pantheon or Wasmer that is the provider's subdomain, so attaching a
+	 * custom domain later leaves Consently unaware of it: the banner still renders
+	 * (it is served by banner ID) but accepting or rejecting consent returns 404,
+	 * because the origin matches no known domain. Pushing home_url() here registers
+	 * it as an alias. The original hosting domain keeps working.
+	 *
+	 * @param string $site_id Site ID.
+	 * @param array  $domains Domains to register.
+	 * @return array
+	 */
+	public function sync_domains( $site_id, $domains ) {
+		return $this->request( 'POST', '/wp/domains', array(
+			'site_id' => $site_id,
+			'domains' => array_values( $domains ),
+		) );
+	}
+
+	/**
 	 * Get site configuration (banner, blocking rules, etc.).
 	 *
 	 * @param string $site_id Site ID.

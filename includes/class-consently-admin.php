@@ -167,6 +167,7 @@ class Consently_Admin {
 			'connectionStatus' => get_option( 'consently_connection_status', 'disconnected' ),
 			'dashboardUrl'     => CONSENTLY_DASHBOARD_URL,
 			'activeScan'       => get_option( 'consently_active_scan', null ),
+			'frameworks'       => self::framework_labels(),
 			'strings'          => array(
 				'connecting'       => __( 'Connecting...', 'consently' ),
 				'connected'        => __( 'Connected successfully!', 'consently' ),
@@ -682,6 +683,14 @@ class Consently_Admin {
 			wp_send_json_error( array( 'message' => __( 'Site is not connected. Please connect first.', 'consently' ) ) );
 		}
 
+		// "Sync Now" exists to pull configuration that changed in the dashboard, so it
+		// cannot be answered from the hour-long cache — without this the button replays
+		// whatever was cached and appears to do nothing. Dropping the cache here rather
+		// than forcing the fetch further down also keeps it to one request: the
+		// sync_site_domains() call below refills the cache, and the read after it hits
+		// that same fresh payload.
+		$this->api->flush_site_config();
+
 		$current = home_url();
 		$to_sync = array( $current );
 
@@ -710,6 +719,39 @@ class Consently_Admin {
 			$error_message = isset( $result['error'] ) ? $result['error'] : __( 'Failed to sync configuration.', 'consently' );
 			wp_send_json_error( array( 'message' => $error_message ) );
 		}
+	}
+
+	/**
+	 * Human labels for the dashboard's Compliance Framework selector.
+	 *
+	 * The API reports the selector's raw value (basic|gcm|tcf|tcf_gcm); these are
+	 * the wordings the dashboard shows for each, so the two screens can be read
+	 * side by side.
+	 *
+	 * @return array
+	 */
+	public static function framework_labels() {
+		return array(
+			'basic'   => __( 'Basic (Non-TCF)', 'consently' ),
+			'gcm'     => __( 'Google Consent Mode (without TCF)', 'consently' ),
+			'tcf'     => __( 'IAB TCF 2.3 (without Google Consent Mode)', 'consently' ),
+			'tcf_gcm' => __( 'IAB TCF 2.3 + Google Consent Mode', 'consently' ),
+		);
+	}
+
+	/**
+	 * Label one framework value, falling back to the raw value.
+	 *
+	 * A site whose account has not yet been moved to the current API still reports
+	 * the older keys, so an unrecognised value is shown as-is rather than hidden.
+	 *
+	 * @param string $framework Framework key from the API.
+	 * @return string
+	 */
+	public static function framework_label( $framework ) {
+		$labels = self::framework_labels();
+
+		return isset( $labels[ $framework ] ) ? $labels[ $framework ] : strtoupper( $framework );
 	}
 
 	/**
@@ -886,7 +928,7 @@ class Consently_Admin {
 		$blocking_rules = array();
 		$site_id        = get_option( 'consently_site_id', '' );
 		if ( ! empty( $site_id ) ) {
-			delete_transient( 'consently_site_config_cache' );
+			$this->api->flush_site_config();
 			$config_result = $this->api->get_site_config( $site_id );
 			if ( $config_result['success'] && isset( $config_result['data'] ) ) {
 				$config_data    = $config_result['data'];

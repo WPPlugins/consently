@@ -627,7 +627,7 @@ $masked_key        = ! empty( $api_key ) ? str_repeat( '*', max( 0, strlen( $api
 							<th scope="row"><?php esc_html_e( 'Compliance Framework', 'consently' ); ?></th>
 							<td id="consently-remote-framework">
 								<?php if ( ! empty( $rc_framework ) ) : ?>
-									<?php echo esc_html( strtoupper( $rc_framework ) ); ?>
+									<?php echo esc_html( Consently_Admin::framework_label( $rc_framework ) ); ?>
 								<?php else : ?>
 									<em><?php esc_html_e( 'Not available', 'consently' ); ?></em>
 								<?php endif; ?>

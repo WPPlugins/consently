@@ -4,7 +4,7 @@ Tags: gdpr, cookie consent, ccpa, privacy, consent management
 Requires at least: 5.9
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.0.11
+Stable tag: 1.0.12
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -111,6 +111,11 @@ Yes. Network activation makes the plugin available across all sites. Each subsit
 == Changelog ==
 
 
+= 1.0.12 =
+* "Sync Now" now pulls the latest banner configuration from Consently instead of showing a cached copy
+* Compliance Framework is now shown with the same wording as your Consently dashboard
+
+
 = 1.0.11 =
 * Consent now works on custom domains added after you connect. Visitors could previously see the banner but hit an error when accepting or rejecting. The settings page now lists every domain where consent can be recorded, and warns if the address you are viewing is not registered. "Sync Now" now registers your current site address, not just refreshes your configuration.
 
@@ -169,6 +174,10 @@ Yes. Network activation makes the plugin available across all sites. Each subsit
 * Multisite support with a network admin page.
 
 == Upgrade Notice ==
+
+
+= 1.0.12 =
+"Sync Now" now pulls the latest banner configuration from Consently instead of showing a cached copy
 
 
 = 1.0.11 =

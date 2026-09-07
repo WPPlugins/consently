@@ -307,8 +307,11 @@
 
 				// Compliance Framework.
 				var framework = d.compliance_framework || '';
+				var frameworkLabels = config.frameworks || {};
 				$('#consently-remote-framework').text(
-					framework ? framework.toUpperCase() : 'Not set'
+					framework
+						? frameworkLabels[framework] || framework.toUpperCase()
+						: 'Not set'
 				);
 
 				// Consent Mode Regions.

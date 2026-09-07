@@ -223,6 +223,17 @@ class Consently_Api {
 	}
 
 	/**
+	 * Discard the cached site configuration so the next read refetches it.
+	 *
+	 * Callers that exist to surface dashboard changes (the "Sync Now" button, the
+	 * scan-results merge) must go through this rather than the transient key
+	 * directly, so the cache stays owned by the class that writes it.
+	 */
+	public function flush_site_config() {
+		delete_transient( 'consently_site_config_cache' );
+	}
+
+	/**
 	 * Clear all cached data.
 	 */
 	public function clear_cache() {

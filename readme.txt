@@ -4,7 +4,7 @@ Tags: gdpr, cookie consent, ccpa, privacy, consent management
 Requires at least: 5.9
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.0.12
+Stable tag: 1.0.13
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -111,6 +111,11 @@ Yes. Network activation makes the plugin available across all sites. Each subsit
 == Changelog ==
 
 
+= 1.0.13 =
+* Fixed: Google Site Kit and other WP Consent API plugins now receive a returning visitor's saved consent on every page load, not only right after they accept.
+* Fixed: accepting only some categories in a group (for example Analytics but not Performance) no longer reports the whole group as denied to WP Consent API.
+
+
 = 1.0.12 =
 * "Sync Now" now pulls the latest banner configuration from Consently instead of showing a cached copy
 * Compliance Framework is now shown with the same wording as your Consently dashboard
@@ -174,6 +179,10 @@ Yes. Network activation makes the plugin available across all sites. Each subsit
 * Multisite support with a network admin page.
 
 == Upgrade Notice ==
+
+
+= 1.0.13 =
+Fixed: Google Site Kit and other WP Consent API plugins now receive a returning visitor's saved consent on every page load, not only right after they accept.
 
 
 = 1.0.12 =

@@ -139,12 +139,22 @@ JS;
 	 *
 	 * Translates Consently consent events into WP Consent API calls.
 	 *
+	 * Besides writing the consent categories, the bridge also defines the
+	 * consent type (window.wp_consent_type) and dispatches
+	 * `wp_consent_type_defined`. Because we register a waitfor hook, consumers
+	 * such as Google Site Kit skip reading stored consent on DOMContentLoaded
+	 * and wait for that event instead. Without it, a returning visitor's saved
+	 * consent never reaches them: wp_set_consent() writes the same cookie values
+	 * again, so WP Consent API sends no change event either.
+	 *
 	 * @return string JavaScript body (no <script> wrapper).
 	 */
 	private function get_consent_bridge_js() {
 		return <<<'JS'
 /* Consently: WP Consent API Bridge */
 (function() {
+	// Several Consently categories share one WP Consent API category. The WP
+	// category is granted when ANY of its Consently categories is granted.
 	var categoryMap = {
 		'analytics': 'statistics',
 		'advertising': 'marketing',
@@ -153,23 +163,50 @@ JS;
 		'essential': 'functional',
 		'unclassified': 'functional'
 	};
+	var typeDefined = false;
 
-	function updateWpConsent(detail) {
-		if (typeof wp_set_consent !== 'function') return;
-
-		var categories = (detail && detail.cookie && detail.cookie.categories) || {};
-
-		Object.keys(categoryMap).forEach(function(consentlyCategory) {
-			var wpCategory = categoryMap[consentlyCategory];
-			var granted = categories[consentlyCategory] === true ||
-				(Array.isArray(categories) && categories.indexOf(consentlyCategory) !== -1);
-			wp_set_consent(wpCategory, granted ? 'allow' : 'deny');
-		});
+	function isGranted(categories, name) {
+		return Array.isArray(categories) ? categories.indexOf(name) !== -1 : categories[name] === true;
 	}
 
-	window.addEventListener('cc:onFirstConsent', function(e) { updateWpConsent(e.detail); });
-	window.addEventListener('cc:onConsent', function(e) { updateWpConsent(e.detail); });
-	window.addEventListener('cc:onChange', function(e) { updateWpConsent(e.detail); });
+	function updateWpConsent(detail) {
+		var categories = (detail && detail.cookie && detail.cookie.categories) || {};
+
+		window.wp_consent_type = 'optin';
+
+		if (typeof wp_set_consent === 'function') {
+			var wpConsent = {};
+			Object.keys(categoryMap).forEach(function(consentlyCategory) {
+				var wpCategory = categoryMap[consentlyCategory];
+				wpConsent[wpCategory] = wpConsent[wpCategory] || isGranted(categories, consentlyCategory);
+			});
+			Object.keys(wpConsent).forEach(function(wpCategory) {
+				wp_set_consent(wpCategory, wpConsent[wpCategory] ? 'allow' : 'deny');
+			});
+		}
+
+		// Once per page load, after the cookies are written, so listeners read
+		// the restored state.
+		if (!typeDefined) {
+			typeDefined = true;
+			document.dispatchEvent(new CustomEvent('wp_consent_type_defined'));
+		}
+	}
+
+	// This script runs in <head>, but WP Consent API and its consumers load in
+	// the footer. Hold back an early consent event until they exist.
+	function handle(e) {
+		var detail = e.detail;
+		if (document.readyState === 'loading') {
+			document.addEventListener('DOMContentLoaded', function() { updateWpConsent(detail); });
+		} else {
+			updateWpConsent(detail);
+		}
+	}
+
+	window.addEventListener('cc:onFirstConsent', handle);
+	window.addEventListener('cc:onConsent', handle);
+	window.addEventListener('cc:onChange', handle);
 })();
 JS;
 	}

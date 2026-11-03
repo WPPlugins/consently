@@ -95,23 +95,27 @@ class Consently_Consent_Api {
 			}
 		}
 
+		// Several Consently categories share one WP Consent API category; the WP
+		// category is granted when ANY of them is. Resolve every category first,
+		// so a later denied category cannot overwrite an earlier grant.
+		$wp_consent = array();
 		foreach ( self::$category_map as $consently_cat => $wp_cat ) {
 			if ( 'essential' === $consently_cat ) {
 				continue; // Always allowed, no signal needed.
 			}
 
-			$granted = false;
-
-			if ( is_array( $categories ) ) {
-				// Categories could be an array of granted category names
-				// or an associative array of category => bool
-				if ( isset( $categories[ $consently_cat ] ) ) {
-					$granted = (bool) $categories[ $consently_cat ];
-				} elseif ( in_array( $consently_cat, $categories, true ) ) {
-					$granted = true;
-				}
+			// Categories could be a list of granted category names
+			// or an associative array of category => bool.
+			if ( isset( $categories[ $consently_cat ] ) ) {
+				$granted = (bool) $categories[ $consently_cat ];
+			} else {
+				$granted = in_array( $consently_cat, $categories, true );
 			}
 
+			$wp_consent[ $wp_cat ] = ! empty( $wp_consent[ $wp_cat ] ) || $granted;
+		}
+
+		foreach ( $wp_consent as $wp_cat => $granted ) {
 			wp_set_consent( $wp_cat, $granted ? 'allow' : 'deny' );
 		}
 	}

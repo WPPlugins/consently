@@ -551,13 +551,16 @@ $masked_key        = ! empty( $api_key ) ? str_repeat( '*', max( 0, strlen( $api
 			}
 
 			$rc_framework = '';
-			$rc_regions   = '';
 			$rc_blocking  = '';
+			$rc_names     = array(
+				'laws' => null,
+				'geo'  => array(),
+			);
 
 			if ( $remote_config ) {
 				$rc_framework = isset( $remote_config['compliance_framework'] ) ? $remote_config['compliance_framework'] : '';
-				$rc_regions   = isset( $remote_config['consent_mode_region_defaults'] ) ? $remote_config['consent_mode_region_defaults'] : array();
 				$rc_blocking  = isset( $remote_config['blocking_rules'] ) ? $remote_config['blocking_rules'] : array();
+				$rc_names     = $this->get_remote_config_names( $remote_config );
 			}
 			?>
 
@@ -634,14 +637,24 @@ $masked_key        = ! empty( $api_key ) ? str_repeat( '*', max( 0, strlen( $api
 							</td>
 						</tr>
 						<tr>
-							<th scope="row"><?php esc_html_e( 'Consent Mode Regions', 'consently' ); ?></th>
-							<td id="consently-remote-regions">
-								<?php if ( ! empty( $rc_regions ) && is_array( $rc_regions ) ) : ?>
-									<?php echo esc_html( implode( ', ', $rc_regions ) ); ?>
-								<?php elseif ( ! empty( $rc_regions ) ) : ?>
-									<?php echo esc_html( $rc_regions ); ?>
+							<th scope="row"><?php esc_html_e( 'Privacy Laws', 'consently' ); ?></th>
+							<td id="consently-remote-laws">
+								<?php if ( null === $rc_names['laws'] ) : ?>
+									<em><?php esc_html_e( 'Not available', 'consently' ); ?></em>
+								<?php elseif ( empty( $rc_names['laws'] ) ) : ?>
+									<em><?php esc_html_e( 'None selected', 'consently' ); ?></em>
 								<?php else : ?>
-									<em><?php esc_html_e( 'All regions (default)', 'consently' ); ?></em>
+									<?php echo esc_html( implode( ', ', $rc_names['laws'] ) ); ?>
+								<?php endif; ?>
+							</td>
+						</tr>
+						<tr>
+							<th scope="row"><?php esc_html_e( 'Geo-Targeting', 'consently' ); ?></th>
+							<td id="consently-remote-regions">
+								<?php if ( ! empty( $rc_names['geo'] ) ) : ?>
+									<?php echo esc_html( implode( ', ', $rc_names['geo'] ) ); ?>
+								<?php else : ?>
+									<em><?php esc_html_e( 'All visitors (no restriction)', 'consently' ); ?></em>
 								<?php endif; ?>
 							</td>
 						</tr>

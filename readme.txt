@@ -4,21 +4,21 @@ Tags: gdpr, cookie consent, ccpa, privacy, consent management
 Requires at least: 5.9
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.0.13
+Stable tag: 1.0.14
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-GDPR, CCPA & IAB TCF v2.3 compliant cookie consent banner for WordPress. Manage privacy compliance from the Consently dashboard.
+GDPR, CCPA, POPIA & IAB TCF v2.3 compliant cookie consent banner for WordPress. Manage privacy compliance from the Consently dashboard.
 
 == Description ==
 
-Consently is a powerful Consent Management Platform (CMP) that helps you comply with GDPR, CCPA, ePrivacy, and IAB TCF v2.3 regulations. This plugin connects your WordPress site to your Consently account to display a fully customizable cookie consent banner.
+Consently is a powerful Consent Management Platform (CMP) that helps you comply with GDPR, CCPA and other US state privacy laws, South Africa's POPIA, ePrivacy, and IAB TCF v2.3 regulations. This plugin connects your WordPress site to your Consently account to display a fully customizable cookie consent banner.
 
 = Key Features =
 
 * **Account Connection** - Link your WordPress site to a Consently account with a single API key
 * **Banner Injection** - Injects the Consently consent banner before all other scripts for proper compliance
-* **Google Consent Mode v2** - Sets deny-all defaults before any Google tag, then updates on consent
+* **Google Consent Mode v2** - Sets defaults before any Google tag that follow your banner's privacy laws (denied until consent where the law requires it), then updates on consent
 * **Cache Plugin Compatibility** - Auto-configures WP Rocket, LiteSpeed, W3 Total Cache, Autoptimize, SG Optimizer, and WP Super Cache
 * **WP Consent API Bridge** - Broadcasts consent signals to compatible WordPress plugins
 * **Cookie Scanner** - Combines remote browser scan with local WordPress analysis for comprehensive cookie detection
@@ -40,10 +40,11 @@ This plugin connects to the **Consently** consent management platform ([consentl
 
 **1. Consently API - api.consently.net**
 
-All API calls authenticate with the API key you enter and are made from the WordPress admin only. Almost all are triggered by an explicit action of yours; the one exception is the site address registration described below, which runs automatically when your site address changes. No API calls are made on plugin activation or on front-end page loads.
+All API calls are made from the WordPress admin only, and all but the list of privacy laws authenticate with the API key you enter. Almost all are triggered by an explicit action of yours; the one exception is the site address registration described below, which runs automatically when your site address changes. No API calls are made on plugin activation or on front-end page loads.
 
 * `POST /api/wp/connect` - Triggered when you click "Connect". Sends your site URL, site name, WordPress version, and the plugin version to register the site.
-* `GET /api/wp/site-config/{site_id}` - Triggered when you connect or refresh configuration. Sends the site ID; retrieves your banner ID and script-blocking configuration.
+* `GET /api/wp/site-config/{site_id}` - Triggered when you connect or refresh configuration, and automatically twice a day (via WP-Cron) while the site is connected, so changes made in your Consently dashboard reach your site. Sends the site ID; retrieves your banner ID, privacy laws, Google Consent Mode defaults and script-blocking configuration. The Consent Mode defaults are saved in your WordPress database so front-end pages can use them without calling the API.
+* `GET /api/v1/jurisdictions` - Triggered when the settings page shows your configuration, at most once a day. Sends nothing; retrieves the names of the privacy laws and regions Consently supports.
 * `POST /api/wp/domains` - Sends the site ID and your current site address so consent can be recorded from it. Triggered when you click "Sync Now", and automatically (once per change) when your site address differs from the one already registered — for example when you point a custom domain at a site first created on a hosting provider's subdomain.
 * `POST /api/v1/scans` - Triggered when you start a cookie scan. Sends the website ID and the page URLs to scan.
 * `GET /api/v1/scans/{id}` - Triggered while a scan is running, to poll its status. Sends the scan ID.
@@ -95,7 +96,7 @@ Yes. The plugin automatically detects and configures exclusion rules for WP Rock
 
 = Is it compatible with Google Consent Mode v2? =
 
-Yes. The plugin injects Google Consent Mode v2 defaults (deny-all) before any other script on the page, then updates consent state when visitors make their choice.
+Yes. The plugin injects Google Consent Mode v2 defaults before any other script on the page, then updates consent state when visitors make their choice. The defaults follow the privacy laws and Consent Mode settings of your banner: for example, denied in the EU and South Africa until the visitor agrees, and granted in the US, where the opt-out banner shows. Until the plugin has read your configuration, everything starts denied.
 
 = Does it support WordPress multisite? =
 
@@ -109,6 +110,12 @@ Yes. Network activation makes the plugin available across all sites. Each subsit
 4. Diagnostics - full system status for troubleshooting
 
 == Changelog ==
+
+
+= 1.0.14 =
+* New: Google Consent Mode defaults now follow your banner's privacy laws and Consent Mode settings, instead of being denied everywhere.
+* New: your Consently configuration refreshes automatically twice a day, so dashboard changes reach your site without clicking Sync Now.
+* New: the settings page shows your selected privacy laws and geo-targeting regions by name.
 
 
 = 1.0.13 =
@@ -179,6 +186,10 @@ Yes. Network activation makes the plugin available across all sites. Each subsit
 * Multisite support with a network admin page.
 
 == Upgrade Notice ==
+
+
+= 1.0.14 =
+New: Google Consent Mode defaults now follow your banner's privacy laws and Consent Mode settings, instead of being denied everywhere.
 
 
 = 1.0.13 =

@@ -31,6 +31,7 @@ function consently_delete_site_options() {
 		'consently_dismissed_notices',
 		'consently_active_scan',
 		'consently_previous_scan_cookies',
+		'consently_gcm_defaults',
 	);
 
 	foreach ( $options as $option ) {
@@ -40,10 +41,14 @@ function consently_delete_site_options() {
 	// Delete transients.
 	delete_transient( 'consently_site_config_cache' );
 	delete_transient( 'consently_version_cache' );
+	delete_transient( 'consently_jurisdictions_cache' );
 	delete_transient( 'consently_cache_compat_status' );
 	delete_transient( 'consently_rescan_notice' );
 	delete_transient( 'consently_autoscan_notice' );
 	delete_transient( 'consently_domain_sync_failed' );
+
+	// Twice-daily site config refresh (Consently_Api::REFRESH_HOOK).
+	wp_clear_scheduled_hook( 'consently_refresh_site_config' );
 }
 
 // Handle multisite.

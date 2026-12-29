@@ -50,6 +50,11 @@ class Consently {
 		$this->admin = new Consently_Admin( $this->api, $this->scanner );
 		$this->admin->register_hooks();
 
+		// Twice-daily refetch of the site config, so the stored Consent Mode defaults
+		// follow changes made in the Consently dashboard.
+		add_action( Consently_Api::REFRESH_HOOK, array( $this->api, 'refresh_site_config' ) );
+		add_action( 'init', array( 'Consently_Api', 'sync_refresh_schedule' ) );
+
 		// Frontend.
 		$this->public = new Consently_Public();
 		$this->public->register_hooks();

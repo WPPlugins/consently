@@ -13,6 +13,13 @@ class Consently_Public {
 	 */
 	const SCRIPT_HANDLE = 'consently-banner';
 
+	/**
+	 * Option holding the Google Consent Mode defaults from the site configuration.
+	 *
+	 * @var string
+	 */
+	const GCM_DEFAULTS_OPTION = 'consently_gcm_defaults';
+
 	public function register_hooks() {
 		if ( is_admin() ) {
 			return;
@@ -30,7 +37,7 @@ class Consently_Public {
 	 * Consent API bridge as an "after" inline script, so WordPress emits them
 	 * as one contiguous block in this guaranteed order:
 	 *
-	 * 1. Google Consent Mode v2 defaults (deny-all before any Google tag)
+	 * 1. Google Consent Mode v2 defaults (before any Google tag)
 	 * 2. Consently CDN script (the banner)
 	 * 3. WP Consent API bridge (translates consent events)
 	 */
@@ -115,23 +122,137 @@ class Consently_Public {
 	 * @return string JavaScript body (no <script> wrapper).
 	 */
 	private function get_gcm_defaults_js() {
-		return <<<'JS'
-/* Consently: Google Consent Mode v2 Defaults */
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('consent', 'default', {
-	'ad_storage': 'denied',
-	'ad_user_data': 'denied',
-	'ad_personalization': 'denied',
-	'analytics_storage': 'denied',
-	'functionality_storage': 'denied',
-	'personalization_storage': 'denied',
-	'security_storage': 'granted',
-	'wait_for_update': 500
-});
-gtag('set', 'ads_data_redaction', true);
-gtag('set', 'url_passthrough', true);
-JS;
+		$defaults = self::get_gcm_defaults();
+		$commands = array( self::gcm_consent_state( $defaults['default'] ) );
+
+		if ( null !== $defaults['override'] ) {
+			$commands[] = self::gcm_consent_state( $defaults['override']['state'], $defaults['override']['regions'] );
+		}
+
+		$js  = "/* Consently: Google Consent Mode v2 Defaults */\n";
+		$js .= "window.dataLayer = window.dataLayer || [];\n";
+		$js .= "function gtag(){dataLayer.push(arguments);}\n";
+		foreach ( $commands as $command ) {
+			$js .= "gtag('consent', 'default', " . wp_json_encode( $command ) . ");\n";
+		}
+		$js .= "gtag('set', 'ads_data_redaction', true);\n";
+		$js .= "gtag('set', 'url_passthrough', true);";
+
+		return $js;
+	}
+
+	/**
+	 * One gtag('consent', 'default') argument: every consent type in one state.
+	 *
+	 * @param string $state   'granted' or 'denied'.
+	 * @param array  $regions ISO 3166 codes the command is limited to, or none for everyone.
+	 * @return array
+	 */
+	private static function gcm_consent_state( $state, $regions = array() ) {
+		$command = array(
+			'ad_storage'              => $state,
+			'ad_user_data'            => $state,
+			'ad_personalization'      => $state,
+			'analytics_storage'       => $state,
+			'functionality_storage'   => $state,
+			'personalization_storage' => $state,
+			'security_storage'        => 'granted',
+		);
+
+		// Google tags wait for the banner's update only where consent starts denied.
+		if ( 'denied' === $state ) {
+			$command['wait_for_update'] = 500;
+		}
+
+		if ( ! empty( $regions ) ) {
+			$command['region'] = array_values( $regions );
+		}
+
+		return $command;
+	}
+
+	/**
+	 * The Consent Mode defaults to print: those stored from the site configuration,
+	 * or denied everywhere until the site configuration has been read.
+	 *
+	 * @return array { default: string, override: array|null }
+	 */
+	public static function get_gcm_defaults() {
+		$stored = self::sanitize_gcm_defaults( get_option( self::GCM_DEFAULTS_OPTION, null ) );
+
+		return null !== $stored ? $stored : array(
+			'default'  => 'denied',
+			'override' => null,
+		);
+	}
+
+	/**
+	 * Store the Consent Mode defaults from a site configuration response.
+	 *
+	 * The API works them out from the banner's privacy laws and Consent Mode settings,
+	 * so they match what consently.js sends each visitor: for example, granted in the
+	 * US where the opt-out banner shows, and denied in South Africa under POPIA. They
+	 * are kept in an option because the front end makes no API calls. A response
+	 * without them (an older API, or no banner) removes the stored ones, so the
+	 * front end goes back to denied everywhere.
+	 *
+	 * @param array $config Site configuration from the API.
+	 */
+	public static function store_gcm_defaults( $config ) {
+		$defaults = is_array( $config ) && isset( $config['consent_mode_defaults'] )
+			? self::sanitize_gcm_defaults( $config['consent_mode_defaults'] )
+			: null;
+
+		if ( null === $defaults ) {
+			delete_option( self::GCM_DEFAULTS_OPTION );
+			return;
+		}
+
+		update_option( self::GCM_DEFAULTS_OPTION, $defaults );
+	}
+
+	/**
+	 * Check the shape of stored or received Consent Mode defaults.
+	 *
+	 * @param mixed $raw Defaults as the API sends them.
+	 * @return array|null The defaults, or null when they are missing or malformed.
+	 */
+	public static function sanitize_gcm_defaults( $raw ) {
+		$states = array( 'granted', 'denied' );
+
+		if ( ! is_array( $raw ) || ! isset( $raw['default'] ) || ! in_array( $raw['default'], $states, true ) ) {
+			return null;
+		}
+
+		$override = null;
+		if ( isset( $raw['override'] ) && is_array( $raw['override'] ) ) {
+			$state   = isset( $raw['override']['state'] ) ? $raw['override']['state'] : '';
+			$regions = isset( $raw['override']['regions'] ) && is_array( $raw['override']['regions'] )
+				? $raw['override']['regions']
+				: array();
+
+			if ( ! in_array( $state, $states, true ) ) {
+				return null;
+			}
+
+			foreach ( $regions as $region ) {
+				if ( ! is_string( $region ) || ! preg_match( '/^[A-Z]{2}(-[A-Z0-9]{1,3})?$/', $region ) ) {
+					return null;
+				}
+			}
+
+			if ( ! empty( $regions ) ) {
+				$override = array(
+					'state'   => $state,
+					'regions' => array_values( $regions ),
+				);
+			}
+		}
+
+		return array(
+			'default'  => $raw['default'],
+			'override' => $override,
+		);
 	}
 
 	/**

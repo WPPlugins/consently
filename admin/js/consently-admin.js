@@ -314,12 +314,23 @@
 						: 'Not set'
 				);
 
-				// Consent Mode Regions.
-				var regions = d.consent_mode_region_defaults || [];
-				if (Array.isArray(regions) && regions.length > 0) {
-					$('#consently-remote-regions').text(regions.join(', '));
+				// Privacy Laws and Geo-Targeting, named by the server.
+				var names = d.names || {};
+				var strings = config.strings || {};
+				var $laws = $('#consently-remote-laws');
+				if (!Array.isArray(names.laws)) {
+					$laws.empty().append($('<em>').text(strings.notAvailable));
+				} else if (names.laws.length === 0) {
+					$laws.empty().append($('<em>').text(strings.noLaws));
 				} else {
-					$('#consently-remote-regions').html('<em>All regions (default)</em>');
+					$laws.text(names.laws.join(', '));
+				}
+
+				var geo = Array.isArray(names.geo) ? names.geo : [];
+				if (geo.length > 0) {
+					$('#consently-remote-regions').text(geo.join(', '));
+				} else {
+					$('#consently-remote-regions').empty().append($('<em>').text(strings.allVisitors));
 				}
 
 				// Blocking Rules.

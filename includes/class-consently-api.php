@@ -6,6 +6,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Consently_Api {
 
+	/**
+	 * WP-Cron hook that refetches the site config twice a day.
+	 */
+	const REFRESH_HOOK = 'consently_refresh_site_config';
+
 	private $base_url;
 	private $api_key;
 
@@ -135,6 +140,84 @@ class Consently_Api {
 
 		if ( $result['success'] ) {
 			set_transient( 'consently_site_config_cache', $result['data'], HOUR_IN_SECONDS );
+			// The front end prints these and must not call the API itself.
+			Consently_Public::store_gcm_defaults( $result['data'] );
+		}
+
+		return $result;
+	}
+
+	/**
+	 * Refetch the site config, run by WP-Cron twice a day.
+	 *
+	 * Otherwise the stored Consent Mode defaults change only when an admin action
+	 * fetches the config, so a change made in the Consently dashboard (a law added,
+	 * say) could go unprinted for weeks. A failed fetch keeps the stored defaults.
+	 */
+	public function refresh_site_config() {
+		$site_id = get_option( 'consently_site_id', '' );
+		if ( ! self::is_connected() || empty( $site_id ) ) {
+			return;
+		}
+
+		delete_transient( 'consently_site_config_cache' );
+		$this->get_site_config( $site_id );
+	}
+
+	/**
+	 * Keep the twice-daily refresh scheduled exactly while the site is connected.
+	 *
+	 * Runs on every load as well as on connect, activation and disconnect, because
+	 * updating the plugin runs no activation hook: a site already connected when it
+	 * updates is scheduled on its next page load.
+	 */
+	public static function sync_refresh_schedule() {
+		$scheduled = wp_next_scheduled( self::REFRESH_HOOK );
+
+		if ( self::is_connected() && ! $scheduled ) {
+			wp_schedule_event( time(), 'twicedaily', self::REFRESH_HOOK );
+		} elseif ( ! self::is_connected() && $scheduled ) {
+			wp_clear_scheduled_hook( self::REFRESH_HOOK );
+		}
+	}
+
+	/**
+	 * Stop the twice-daily refresh.
+	 */
+	public static function unschedule_refresh() {
+		wp_clear_scheduled_hook( self::REFRESH_HOOK );
+	}
+
+	/**
+	 * Whether this site is connected to Consently.
+	 *
+	 * @return bool
+	 */
+	private static function is_connected() {
+		return get_option( 'consently_connection_status' ) === 'connected' && '' !== get_option( 'consently_api_key', '' );
+	}
+
+	/**
+	 * Get the privacy laws and region groups Consently supports, with their names.
+	 *
+	 * Public and the same for every site, so it is fetched without the API key and
+	 * cached for a day. Only the settings screen reads it.
+	 *
+	 * @return array
+	 */
+	public function get_jurisdictions() {
+		$cached = get_transient( 'consently_jurisdictions_cache' );
+		if ( false !== $cached ) {
+			return array(
+				'success' => true,
+				'data'    => $cached,
+			);
+		}
+
+		$result = $this->request( 'GET', '/v1/jurisdictions', null, false );
+
+		if ( $result['success'] && is_array( $result['data'] ) ) {
+			set_transient( 'consently_jurisdictions_cache', $result['data'], DAY_IN_SECONDS );
 		}
 
 		return $result;
@@ -239,5 +322,6 @@ class Consently_Api {
 	public function clear_cache() {
 		delete_transient( 'consently_site_config_cache' );
 		delete_transient( 'consently_version_cache' );
+		delete_transient( 'consently_jurisdictions_cache' );
 	}
 }

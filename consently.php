@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       Consently - Cookie Consent & Compliance
- * Description:       GDPR, CCPA & TCF v2.3 compliant cookie consent banner powered by Consently. Manage cookie consent, script blocking, and privacy compliance from your Consently dashboard.
- * Version:           1.0.13
+ * Description:       GDPR, CCPA, POPIA & TCF v2.3 compliant cookie consent banner powered by Consently. Manage cookie consent, script blocking, and privacy compliance from your Consently dashboard.
+ * Version:           1.0.14
  * Requires at least: 5.9
  * Requires PHP:      7.4
  * Author:            Consently
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CONSENTLY_VERSION', '1.0.13' );
+define( 'CONSENTLY_VERSION', '1.0.14' );
 define( 'CONSENTLY_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CONSENTLY_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'CONSENTLY_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
@@ -45,6 +45,9 @@ function consently_activate() {
 	add_option( 'consently_wp_consent_api', '1' );
 	add_option( 'consently_scan_history', array() );
 	add_option( 'consently_dismissed_notices', array() );
+
+	// A site reactivated with its connection kept starts refreshing again.
+	Consently_Api::sync_refresh_schedule();
 }
 
 /**
@@ -53,10 +56,12 @@ function consently_activate() {
 function consently_deactivate() {
 	delete_transient( 'consently_site_config_cache' );
 	delete_transient( 'consently_version_cache' );
+	delete_transient( 'consently_jurisdictions_cache' );
+	Consently_Api::unschedule_refresh();
 }
 
 register_activation_hook( __FILE__, 'consently_on_activate' );
-register_deactivation_hook( __FILE__, 'consently_deactivate' );
+register_deactivation_hook( __FILE__, 'consently_on_deactivate' );
 
 /**
  * Handle plugin activation for both single-site and multisite.
@@ -73,6 +78,27 @@ function consently_on_activate( $network_wide = false ) {
 		}
 	} else {
 		consently_activate();
+	}
+}
+
+/**
+ * Handle plugin deactivation for both single-site and multisite.
+ *
+ * Each site has its own WP-Cron schedule, so a network-wide deactivation clears
+ * every site's refresh event, as activation sets up every site.
+ *
+ * @param bool $network_wide Whether the plugin is being deactivated network-wide.
+ */
+function consently_on_deactivate( $network_wide = false ) {
+	if ( is_multisite() && $network_wide ) {
+		$sites = get_sites( array( 'number' => 0 ) );
+		foreach ( $sites as $site ) {
+			switch_to_blog( $site->blog_id );
+			consently_deactivate();
+			restore_current_blog();
+		}
+	} else {
+		consently_deactivate();
 	}
 }
 

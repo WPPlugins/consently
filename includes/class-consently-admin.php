@@ -190,6 +190,9 @@ class Consently_Admin {
 				'error'            => __( 'An error occurred. Please try again.', 'consently' ),
 				'confirmDisconnect' => __( 'Are you sure you want to disconnect? This will remove your API key and site configuration.', 'consently' ),
 				'noticeDismissed'  => __( 'Notice dismissed.', 'consently' ),
+				'notAvailable'     => __( 'Not available', 'consently' ),
+				'noLaws'           => __( 'None selected', 'consently' ),
+				'allVisitors'      => __( 'All visitors (no restriction)', 'consently' ),
 			),
 		) );
 	}
@@ -355,8 +358,13 @@ class Consently_Admin {
 			// detect a custom domain attached later.
 			$this->store_known_domains( $this->normalize_domain_list( array( home_url() ) ) );
 
-			// Clear config cache so fresh data is fetched.
+			// Clear config cache so fresh data is fetched, then read it once so the
+			// front end prints this site's Consent Mode defaults from the first page.
 			$this->api->clear_cache();
+			if ( isset( $data['site_id'] ) ) {
+				$this->api->get_site_config( sanitize_text_field( $data['site_id'] ) );
+			}
+			Consently_Api::sync_refresh_schedule();
 
 			wp_send_json_success( $data );
 		} else {
@@ -382,8 +390,10 @@ class Consently_Admin {
 		delete_option( 'consently_account_email' );
 		delete_option( 'consently_plan_tier' );
 		delete_option( 'consently_known_domains' );
+		delete_option( Consently_Public::GCM_DEFAULTS_OPTION );
 
 		update_option( 'consently_connection_status', 'disconnected' );
+		Consently_Api::unschedule_refresh();
 
 		// Clear config cache.
 		$this->api->clear_cache();
@@ -714,11 +724,69 @@ class Consently_Admin {
 		if ( $result['success'] ) {
 			$payload            = is_array( $result['data'] ) ? $result['data'] : array();
 			$payload['domains'] = $this->get_domains_view( $domain_result );
+			$payload['names']   = $this->get_remote_config_names( $payload );
 			wp_send_json_success( $payload );
 		} else {
 			$error_message = isset( $result['error'] ) ? $result['error'] : __( 'Failed to sync configuration.', 'consently' );
 			wp_send_json_error( array( 'message' => $error_message ) );
 		}
+	}
+
+	/**
+	 * Names for the privacy laws and geo-targeting regions in a site configuration.
+	 *
+	 * The site configuration holds IDs (za-popia, EU). The names come from Consently's
+	 * public list of laws and regions, so the plugin keeps no list of its own. An ID
+	 * the list doesn't name, or every ID when the list can't be fetched, is shown as is.
+	 *
+	 * @param array $config Site configuration from the API.
+	 * @return array {
+	 *     @type array|null $laws Law names, or null when the API sent no laws.
+	 *     @type array      $geo  Region names the banner is shown in; empty for everyone.
+	 * }
+	 */
+	public function get_remote_config_names( $config ) {
+		$catalogue = $this->api->get_jurisdictions();
+		$data      = ! empty( $catalogue['success'] ) && is_array( $catalogue['data'] ) ? $catalogue['data'] : array();
+
+		$law_names = array();
+		if ( isset( $data['jurisdictions'] ) && is_array( $data['jurisdictions'] ) ) {
+			foreach ( $data['jurisdictions'] as $law ) {
+				if ( isset( $law['id'], $law['name'] ) ) {
+					$law_names[ $law['id'] ] = $law['name'];
+				}
+			}
+		}
+
+		$geo_names = array();
+		if ( isset( $data['regionGroups']['geo'] ) && is_array( $data['regionGroups']['geo'] ) ) {
+			foreach ( $data['regionGroups']['geo'] as $group ) {
+				if ( isset( $group['id'], $group['name'] ) ) {
+					$geo_names[ $group['id'] ] = $group['name'];
+				}
+			}
+		}
+
+		$name_of = function ( $names ) {
+			return function ( $id ) use ( $names ) {
+				$id = (string) $id;
+				return isset( $names[ $id ] ) ? $names[ $id ] : $id;
+			};
+		};
+
+		$laws = null;
+		if ( isset( $config['jurisdictions'] ) && is_array( $config['jurisdictions'] ) ) {
+			$laws = array_map( $name_of( $law_names ), $config['jurisdictions'] );
+		}
+
+		$geo = isset( $config['allowed_regions'] ) && is_array( $config['allowed_regions'] )
+			? array_map( $name_of( $geo_names ), $config['allowed_regions'] )
+			: array();
+
+		return array(
+			'laws' => $laws,
+			'geo'  => $geo,
+		);
 	}
 
 	/**
